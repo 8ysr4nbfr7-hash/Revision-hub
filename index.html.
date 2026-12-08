@@ -1,0 +1,635 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ReviseMate | Your Revision Hub</title>
+
+<style>
+
+:root {
+
+  --bg:#090812;
+
+  --panel:#151326;
+
+  --panel2:#1d1933;
+
+  --purple:#9565ff;
+
+  --cyan:#55e6e0;
+
+  --text:#f5f2ff;
+
+  --muted:#aaa4bf;
+
+}
+
+* {box-sizing:border-box}
+
+body {
+
+  margin:0;
+
+  background:var(--bg);
+
+  color:var(--text);
+
+  font-family:Arial,sans-serif;
+
+}
+
+header {
+
+  padding:22px 7%;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  border-bottom:1px solid #28233c;
+
+}
+
+.logo {font-size:25px;font-weight:800}
+
+.logo span {color:var(--cyan)}
+
+nav {color:var(--muted);font-size:14px}
+
+main {max-width:1100px;margin:auto;padding:55px 22px}
+
+.hero {text-align:center;padding:40px 0 55px}
+
+.tag {
+
+  color:var(--cyan);
+
+  letter-spacing:2px;
+
+  font-size:12px;
+
+  font-weight:bold;
+
+}
+
+h1 {font-size:clamp(36px,7vw,62px);margin:18px 0}
+
+h1 span {color:var(--purple)}
+
+.hero p {color:var(--muted);font-size:17px;line-height:1.6}
+
+.section-title {margin-bottom:24px}
+
+.section-title p {color:var(--muted)}
+
+.levels {
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+  gap:22px;
+
+}
+
+.level {
+
+  background:linear-gradient(145deg,#201a39,#131124);
+
+  border:1px solid #393052;
+
+  padding:30px;
+
+  border-radius:20px;
+
+  cursor:pointer;
+
+  transition:.2s;
+
+}
+
+.level:hover {transform:translateY(-5px);border-color:var(--purple)}
+
+.level .emoji {font-size:35px}
+
+.level h2 {margin-bottom:8px}
+
+.level p {color:var(--muted);line-height:1.5}
+
+.level button,.back,.search {
+
+  border:0;
+
+  border-radius:10px;
+
+  padding:13px 18px;
+
+  font-weight:bold;
+
+}
+
+.level button {
+
+  background:var(--purple);
+
+  color:white;
+
+  cursor:pointer;
+
+  margin-top:10px;
+
+}
+
+.hidden {display:none!important}
+
+.topline {
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:15px;
+
+  flex-wrap:wrap;
+
+  margin-bottom:28px;
+
+}
+
+.back {background:var(--panel2);color:white;cursor:pointer}
+
+.search {
+
+  background:var(--panel);
+
+  border:1px solid #393052;
+
+  color:white;
+
+  width:100%;
+
+  max-width:350px;
+
+  outline:none;
+
+}
+
+.subjects {
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+
+  gap:16px;
+
+}
+
+.subject {
+
+  padding:22px;
+
+  background:var(--panel);
+
+  border:1px solid #29243e;
+
+  border-radius:15px;
+
+  cursor:pointer;
+
+  transition:.2s;
+
+}
+
+.subject:hover {border-color:var(--cyan);transform:translateY(-3px)}
+
+.subject .symbol {font-size:25px}
+
+.subject h3 {margin:12px 0 5px}
+
+.subject p {color:var(--muted);font-size:13px}
+
+.topics {
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+
+  gap:15px;
+
+}
+
+.topic {
+
+  background:var(--panel);
+
+  padding:20px;
+
+  border-radius:14px;
+
+  border:1px solid #29243e;
+
+}
+
+.topic p {color:var(--muted);font-size:14px;line-height:1.5}
+
+.topic button {
+
+  background:var(--panel2);
+
+  color:var(--cyan);
+
+  border:1px solid #40365d;
+
+  padding:10px 13px;
+
+  border-radius:8px;
+
+  cursor:pointer;
+
+}
+
+#detail {
+
+  background:var(--panel);
+
+  padding:25px;
+
+  border-radius:16px;
+
+  line-height:1.7;
+
+  margin-top:20px;
+
+}
+
+footer {
+
+  text-align:center;
+
+  color:var(--muted);
+
+  padding:35px 15px;
+
+  border-top:1px solid #28233c;
+
+  margin-top:60px;
+
+  font-size:13px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">Revise<span>Mate</span></div>
+
+  <nav>Your revision. Your future.</nav>
+
+</header>
+
+<main>
+
+  <section id="home">
+
+    <div class="hero">
+
+      <div class="tag">YOUR REVISION JOURNEY STARTS HERE</div>
+
+      <h1>Study smarter.<br><span>Achieve more.</span></h1>
+
+      <p>Everything you need to revise, practise and prepare for your exams, all in one place.</p>
+
+    </div>
+
+    <div class="section-title">
+
+      <h2>Choose your level</h2>
+
+      <p>Let's get you to the right revision materials.</p>
+
+    </div>
+
+    <div class="levels">
+
+      <div class="level" onclick="chooseLevel('GCSE')">
+
+        <div class="emoji">📚</div>
+
+        <h2>GCSE</h2>
+
+        <p>Build your knowledge, practise key topics and prepare for your GCSE exams.</p>
+
+        <button>Explore GCSE →</button>
+
+      </div>
+
+      <div class="level" onclick="chooseLevel('A-Level')">
+
+        <div class="emoji">🎓</div>
+
+        <h2>A-Level</h2>
+
+        <p>Take your learning further with subject-focused revision and exam preparation.</p>
+
+        <button>Explore A-Level →</button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="dashboard" class="hidden">
+
+    <div class="topline">
+
+      <button class="back" onclick="goHome()">← Home</button>
+
+      <span id="levelLabel" class="tag"></span>
+
+    </div>
+
+    <h1 id="dashboardTitle">Your subjects</h1>
+
+    <p style="color:var(--muted)">Choose a subject to explore its revision topics.</p>
+
+    <br>
+
+    <input class="search" id="subjectSearch" placeholder="Search subjects..." oninput="filterSubjects()">
+
+    <br><br>
+
+    <div class="subjects" id="subjectList"></div>
+
+  </section>
+
+  <section id="topicPage" class="hidden">
+
+    <div class="topline">
+
+      <button class="back" onclick="goDashboard()">← Subjects</button>
+
+      <span id="topicLevel" class="tag"></span>
+
+    </div>
+
+    <h1 id="subjectTitle">Subject</h1>
+
+    <p style="color:var(--muted)">Choose a topic to start exploring.</p>
+
+    <br>
+
+    <div class="topics" id="topicList"></div>
+
+    <div id="detail" class="hidden"></div>
+
+  </section>
+
+</main>
+
+<footer>
+
+  ReviseMate © 2026 · Made for students, by students.
+
+</footer>
+
+<script>
+
+const subjects = {
+
+  "GCSE": [
+
+    ["➗","Mathematics","Number, algebra, geometry and statistics"],
+
+    ["📖","English Language","Reading, writing and language analysis"],
+
+    ["✍️","English Literature","Texts, poetry and essay skills"],
+
+    ["🧬","Biology","Cells, organisms and ecosystems"],
+
+    ["⚗️","Chemistry","Atoms, bonding and reactions"],
+
+    ["⚡","Physics","Energy, forces and electricity"],
+
+    ["🌍","Geography","Physical and human geography"],
+
+    ["🏛️","History","Historical periods and interpretations"]
+
+  ],
+
+  "A-Level": [
+
+    ["➗","Mathematics","Pure maths, mechanics and statistics"],
+
+    ["📈","Economics","Microeconomics and macroeconomics"],
+
+    ["🧠","Psychology","Approaches, research methods and topics"],
+
+    ["🧬","Biology","Biological molecules, cells and genetics"],
+
+    ["⚗️","Chemistry","Physical, organic and inorganic chemistry"],
+
+    ["👥","Sociology","Education, families and research methods"],
+
+    ["🌍","Geography","Physical and human systems"],
+
+    ["🏛️","History","Historical themes and interpretations"]
+
+  ]
+
+};
+
+const topicData = {
+
+  "Mathematics":["Number","Algebra","Geometry","Statistics","Probability"],
+
+  "English Language":["Reading skills","Writing skills","Language analysis","Structure"],
+
+  "English Literature":["Poetry","Shakespeare","Modern texts","Essay writing"],
+
+  "Biology":["Cell biology","Organisation","Infection and response","Bioenergetics","Ecology","Genetics"],
+
+  "Chemistry":["Atomic structure","Bonding","Quantitative chemistry","Chemical changes","Organic chemistry"],
+
+  "Physics":["Energy","Electricity","Particle model","Atomic structure","Forces","Waves"],
+
+  "Geography":["Natural hazards","Living world","Urban issues","Changing economic world","Resource management"],
+
+  "History":["Medicine through time","Elizabethan England","Conflict and tension","Germany"],
+
+  "Economics":["Introduction to economics","Supply and demand","Market failure","Macroeconomic objectives","Aggregate demand and supply","Globalisation"],
+
+  "Psychology":["Social influence","Memory","Attachment","Psychopathology","Approaches","Research methods","Relationships"],
+
+  "Sociology":["Education","Families and households","Research methods","Crime and deviance","Theory and methods"]
+
+};
+
+let currentLevel = "";
+
+let currentSubject = "";
+
+function chooseLevel(level) {
+
+  currentLevel = level;
+
+  document.getElementById("home").classList.add("hidden");
+
+  document.getElementById("topicPage").classList.add("hidden");
+
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("levelLabel").textContent = level.toUpperCase();
+
+  document.getElementById("dashboardTitle").textContent = level + " subjects";
+
+  document.getElementById("subjectSearch").value = "";
+
+  renderSubjects(subjects[level]);
+
+}
+
+function renderSubjects(items) {
+
+  const list = document.getElementById("subjectList");
+
+  list.innerHTML = "";
+
+  items.forEach(item => {
+
+    const card = document.createElement("div");
+
+    card.className = "subject";
+
+    card.innerHTML = `<div class="symbol">${item[0]}</div><h3>${item[1]}</h3><p>${item[2]}</p>`;
+
+    card.onclick = () => openSubject(item[1]);
+
+    list.appendChild(card);
+
+  });
+
+}
+
+function filterSubjects() {
+
+  const query = document.getElementById("subjectSearch").value.toLowerCase();
+
+  renderSubjects(subjects[currentLevel].filter(s => s[1].toLowerCase().includes(query)));
+
+}
+
+function openSubject(subject) {
+
+  currentSubject = subject;
+
+  document.getElementById("dashboard").classList.add("hidden");
+
+  document.getElementById("topicPage").classList.remove("hidden");
+
+  document.getElementById("subjectTitle").textContent = subject;
+
+  document.getElementById("topicLevel").textContent = currentLevel.toUpperCase();
+
+  document.getElementById("detail").classList.add("hidden");
+
+  const topics = topicData[subject] || ["Introduction","Core concepts","Exam practice"];
+
+  const list = document.getElementById("topicList");
+
+  list.innerHTML = "";
+
+  topics.forEach((topic, index) => {
+
+    const card = document.createElement("div");
+
+    card.className = "topic";
+
+    card.innerHTML = `<h3>${index + 1}. ${topic}</h3><p>Explore this topic and build your understanding.</p><button>Explore topic →</button>`;
+
+    card.querySelector("button").onclick = () => showTopic(topic);
+
+    list.appendChild(card);
+
+  });
+
+}
+
+function showTopic(topic) {
+
+  const detail = document.getElementById("detail");
+
+  detail.classList.remove("hidden");
+
+  detail.innerHTML = `
+
+    <div class="tag">REVISION TOPIC</div>
+
+    <h2>${topic}</h2>
+
+    <p>Welcome to your ${topic} revision section for ${currentSubject}.</p>
+
+    <p>We're building this section into a full revision resource, with:</p>
+
+    <ul>
+
+      <li>Clear, specification-aligned revision notes</li>
+
+      <li>Key terms and definitions</li>
+
+      <li>Flashcards to test your knowledge</li>
+
+      <li>Practice questions and quizzes</li>
+
+      <li>Exam tips and revision activities</li>
+
+    </ul>
+
+    <p style="color:var(--cyan)">More revision materials coming soon!</p>
+
+  `;
+
+  detail.scrollIntoView({behavior:"smooth",block:"start"});
+
+}
+
+function goHome() {
+
+  document.getElementById("dashboard").classList.add("hidden");
+
+  document.getElementById("topicPage").classList.add("hidden");
+
+  document.getElementById("home").classList.remove("hidden");
+
+}
+
+function goDashboard() {
+
+  document.getElementById("topicPage").classList.add("hidden");
+
+  document.getElementById("dashboard").classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+
+</html>
