@@ -405,6 +405,8 @@ const flashcards={
 
 "Macroeconomic objectives":[["What is economic growth?","An increase in real national output, usually measured by real GDP."],["What is inflation?","A sustained increase in the general price level."],["What does GDP measure?","The value of goods and services produced within a country over a period of time."]],
 
+"Supply and demand":[["What causes movement along a demand curve?","A change in the good's own price, with other influences held constant."],["Name two factors that can shift demand.","Income, tastes, population, or the price of substitutes or complements can shift demand."],["What happens below the market equilibrium price?","Quantity demanded exceeds quantity supplied, creating excess demand (a shortage)."]],
+
 "Relationships":[["What does Social Exchange Theory focus on?","The rewards and costs people perceive in a relationship."],["What are the three factors in Rusbult's model?","Satisfaction, quality of alternatives and investment size."],["What does Equity Theory focus on?","Perceived fairness in the balance of contributions and rewards."]],
 
 "Energy":[["What is power?","The rate at which energy is transferred."],["State the conservation of energy principle.","Energy cannot be created or destroyed; it is transferred between stores."],["What is the unit of energy?","The joule (J)."]],
@@ -420,6 +422,8 @@ const quizBank={
 "Cell biology":[["Which structure controls cell activities?","Nucleus",["Nucleus","Ribosome","Cell membrane"],"The nucleus contains genetic material and controls cell activities."],["Where does aerobic respiration take place?","Mitochondria",["Cytoplasm","Mitochondria","Ribosomes"],"Mitochondria are the main site of aerobic respiration."],["Which structure is found in plant cells but not animal cells?","Cell wall",["Cell membrane","Cytoplasm","Cell wall"],"Plant cells have a cellulose cell wall."]],
 
 "Macroeconomic objectives":[["What does real GDP measure?","National output adjusted for inflation",["National output adjusted for inflation","The rate of unemployment","The government budget"],"Real GDP adjusts for changes in the price level."],["What is inflation?","A sustained rise in the general price level",["A fall in output","A sustained rise in the general price level","A rise in unemployment"],"Inflation is a sustained rise in the general price level."],["Which index is commonly used to measure UK inflation?","CPI",["GDP","CPI","HDI"],"The Consumer Prices Index is a key UK measure of inflation."]],
+
+"Supply and demand":[["A good's price rises. What happens to quantity demanded, other things equal?","It falls",["It rises","It falls","Demand shifts right"],"A change in the good's own price causes movement along the demand curve, not a shift of the curve."],["Which change can shift a demand curve to the right?","An increase in consumer income for a normal good",["A fall in the good's own price","An increase in consumer income for a normal good","A rise in production costs"],"For a normal good, higher income can increase demand at each price. A change in the good's own price moves along the existing curve."],["At a price below equilibrium, what is likely?","Excess demand",["Excess supply","Excess demand","No buyers"],"Below equilibrium, quantity demanded is greater than quantity supplied, creating upward pressure on price."]],
 
 "Relationships":[["What does Social Exchange Theory examine?","Rewards and costs",["Rewards and costs","Genetic inheritance","Attachment styles only"],"The theory considers perceived rewards and costs."],["Which is NOT a component of Rusbult's model?","IQ",["Satisfaction","Investment size","IQ"],"The model includes satisfaction, alternatives and investment."],["Equity Theory is mainly concerned with what?","Fairness",["Fairness","Memory","Social class"],"Equity Theory focuses on perceived fairness in relationships."]],
 
@@ -474,6 +478,11 @@ const coreCourseContent={
   notes:[["Current and charge","Current is the rate of flow of charge: I = Q ÷ t. One ampere is one coulomb of charge flowing each second."],["Potential difference","Potential difference is the energy transferred per unit charge: V = E ÷ Q. It is measured in volts."],["Resistance","For a component obeying Ohm's law at constant temperature, V = I R. Resistance is measured in ohms; the relationship can change for components such as filament lamps."]],
   cards:[["What is the equation linking current, charge and time?","I = Q ÷ t."],["What does potential difference measure?","Energy transferred per unit charge."],["State Ohm's law equation.","V = I R, for an ohmic conductor at constant temperature."]],
   quiz:[["A charge of 12 C flows in 3 s. What is the current?","4 A",["0.25 A","4 A","36 A"],"I = Q ÷ t = 12 ÷ 3 = 4 A."],["What is the unit of resistance?","Ohm",["Volt","Ohm","Coulomb"],"Resistance is measured in ohms (Ω)."],["What does potential difference mean?","Energy transferred per unit charge",["Charge per unit time","Energy transferred per unit charge","Resistance per metre"],"V = E ÷ Q, so potential difference is energy per coulomb."]]
+ },
+ "GCSE|Physics|Atomic structure":{
+  notes:[["How the atomic model changed","Rutherford's alpha-scattering experiment showed that most alpha particles passed through thin foil, while a very small number were strongly deflected. This supported the idea that an atom is mostly empty space with a tiny, dense, positively charged nucleus. Later models placed electrons in shells around the nucleus."],["Nuclear radiation","An unstable nucleus can emit radiation. Alpha radiation is a helium nucleus and is strongly ionising but not very penetrating. Beta-minus radiation is a fast electron; gamma is electromagnetic radiation with no charge. Their properties help explain how they behave in fields and shielding."],["Half-life and activity","Half-life is the time taken for the number of unstable nuclei, or the activity of a sample, to halve. Decay is random for an individual nucleus, but a large sample follows a predictable pattern. Activity is measured in becquerels (Bq), or decays per second."]],
+  cards:[["What did Rutherford's scattering experiment suggest about the atom?","It is mostly empty space with a tiny, dense, positively charged nucleus."],["Which type of nuclear radiation is a helium nucleus?","Alpha radiation."],["A sample has a half-life of 3 hours. What fraction of its activity remains after 9 hours?","One eighth, because three half-lives have passed."]],
+  quiz:[["What did the strong deflection of a small number of alpha particles show?","Positive charge and most mass are concentrated in a small nucleus",["The atom is a solid ball","Positive charge and most mass are concentrated in a small nucleus","Electrons are inside the nucleus"],"Most particles passed through, but rare large deflections showed a small concentrated region of positive charge and mass."],["Which description matches gamma radiation?","An electromagnetic wave with no charge",["A helium nucleus with charge +2","An electron with charge -1","An electromagnetic wave with no charge"],"Gamma radiation is electromagnetic radiation; it has no mass or charge."],["A source starts at 800 Bq and has a half-life of 2 hours. What is its activity after 6 hours?","100 Bq",["400 Bq","200 Bq","100 Bq"],"Six hours is three half-lives: 800 -> 400 -> 200 -> 100 Bq."]]
  },
  "GCSE|Geography|Natural hazards":{
   notes:[["Tectonic setting","Most earthquakes and volcanoes occur near plate boundaries. Constructive, destructive and conservative margins have different plate movements and hazards."],["Hazard impacts","Impacts can be primary, such as ground shaking, or secondary, such as fires, landslides and disrupted services. Vulnerability and preparedness affect their severity."],["Reducing risk","Monitoring, hazard-resistant buildings, land-use planning, education and emergency response can reduce risk. No measure removes all risk."]],
@@ -699,12 +708,149 @@ function showTopic(topic){
 
 }
 
+// Extra explanations and worked guidance for the packs that already have
+// notes. These keys include the qualification and subject so shared topic
+// names (for example, Atomic structure) never receive the wrong material.
+const expandedNotes={
+ "GCSE|Maths|Number":[
+  ["Prime factors, HCF and LCM","A prime number has exactly two positive factors: 1 and itself. Write each number as a product of prime factors to find the highest common factor (use shared prime factors at the lowest powers) or the lowest common multiple (use every prime factor at the highest powers). Example: 12 = 2^2 x 3 and 18 = 2 x 3^2, so HCF = 6 and LCM = 36."],
+  ["Standard form and rounding","Standard form writes a number as a x 10^n, where a is at least 1 but less than 10 and n is an integer. For example, 0.0047 = 4.7 x 10^-3. Round only at the requested stage: keeping extra digits during a calculation reduces accumulated rounding error."],
+  ["Ratio and percentage multipliers","Simplify a ratio by dividing every part by the same common factor. For a percentage increase, multiply by 1 + percentage/100; for a decrease, multiply by 1 - percentage/100. A 15% increase uses 1.15. For repeated percentage change, apply the multiplier repeatedly rather than adding the percentages."]
+ ],
+ "GCSE|English Language|Reading skills":[
+  ["A focused reading routine","Read the question first and underline its focus, such as a character, viewpoint or change. Find a small number of precise details in the stated part of the text. Keep each paragraph tied to the question instead of retelling the whole passage."],
+  ["Build an evidence paragraph","Make a clear point, give a short quotation, zoom in on a word or detail, then explain what it suggests in this context. Add a second possible interpretation when the wording supports it. A technique label by itself does not explain meaning."],
+  ["Viewpoint and comparison","Track what each writer thinks and how their attitude is communicated. Compare like with like: identify a shared issue, then show how the writers differ in evidence, emphasis or tone. Use brief evidence from both texts and explain the difference rather than listing quotations."]
+ ],
+ "GCSE|English Literature|Poetry":[
+  ["Develop a poetry paragraph","Start with an argument about the poem's meaning or speaker. Select a short quotation, analyse a precise word or image, and link the choice to the wider idea. Explain how the evidence supports your interpretation; do not rely on a list of techniques."],
+  ["Form, structure and sound","Form is the poem's overall type or shape; structure is how it develops; language is the words and images used. Consider a change in stanza, line length, rhythm, rhyme, repetition or punctuation only when you can connect it to meaning or tone."],
+  ["Compare poems without forcing a match","Choose a genuine shared theme, then compare the poets' attitudes and methods. For example, both may present conflict, but one could emphasise its cost while another presents it as necessary. Use a short quotation from each poem and explain both similarity and difference."]
+ ],
+ "GCSE|Biology|Cell biology":[
+  ["Prokaryotic and eukaryotic cells","Animal and plant cells are eukaryotic: their DNA is enclosed in a nucleus and they contain membrane-bound structures such as mitochondria. Bacteria are prokaryotic: they have no nucleus, usually one circular DNA loop, and may have plasmids. Their cell wall is not made of cellulose."],
+  ["Specialisation and cell division","A specialised cell has features suited to its job: a root hair cell has a large surface area for absorption, while a red blood cell has a biconcave shape and no nucleus to carry more haemoglobin. Mitosis makes two genetically identical cells for growth and repair."],
+  ["Microscope calculations","Magnification = image size / actual size. Rearrange to find actual size = image size / magnification. Convert units before calculating: 1 mm = 1000 micrometres. For example, a 20 mm image of a 40 micrometre object has magnification 500x. Include the unit for a size answer."]
+ ],
+ "GCSE|Biology|Organisation":[
+  ["Digestion and absorption","Digestion breaks large, insoluble food molecules into smaller soluble molecules that can be absorbed. Enzymes work on specific substrates: amylase digests starch, proteases digest proteins and lipases digest lipids. The small intestine is adapted for absorption by its folds and villi, which provide a large surface area."],
+  ["The heart and blood vessels","The right side of the heart pumps blood to the lungs; the left side pumps oxygenated blood around the body. Arteries carry blood away from the heart, veins carry it towards the heart, and capillaries have thin walls that allow exchange. Arteries have thicker walls because blood pressure is higher."],
+  ["Enzyme practicals","To investigate an enzyme, vary one factor such as temperature and keep other conditions controlled, including pH, enzyme concentration and substrate concentration. Repeat measurements, calculate a mean and identify anomalous results. Explain that high temperatures can change an enzyme's active site; low temperatures usually slow collisions rather than permanently denaturing it."]
+ ],
+ "GCSE|Chemistry|Atomic structure":[
+  ["Particle numbers and ions","The atomic number is the proton number; the mass number is protons plus neutrons. Neutrons = mass number - atomic number. A neutral atom has equal numbers of protons and electrons. An ion forms when electrons are lost or gained, so its proton number stays the same."],
+  ["Electron arrangement","Electrons occupy shells around the nucleus. For the first 20 elements at GCSE, the simple shell model fills 2 in the first shell, then up to 8 in the next two shells. The outer-shell arrangement helps explain reactions: atoms may transfer or share electrons to obtain a more stable outer shell."],
+  ["Isotopes and relative atomic mass","Isotopes have the same proton number but different neutron numbers. Relative atomic mass is a weighted mean: multiply each isotope mass by its abundance, add the results, then divide by the total abundance. Check whether abundances are percentages or fractions and do not take a simple unweighted mean."]
+ ],
+ "GCSE|Chemistry|Bonding":[
+  ["Ionic structures and properties","Ionic compounds form giant lattices of alternating positive and negative ions. Strong electrostatic attractions act in all directions, so much energy is needed to melt the lattice. Ions are fixed in a solid, but can move when molten or dissolved, allowing the substance to conduct electricity."],
+  ["Covalent substances","A covalent bond is a shared pair of electrons. Simple molecular substances have strong covalent bonds within molecules but weaker forces between molecules; melting or boiling separates molecules rather than breaking the covalent bonds. Giant covalent structures, such as diamond or silicon dioxide, have many strong bonds throughout the structure."],
+  ["Link structure to properties","Explain a material's property by naming its structure and the particles or forces that can move or break. Graphite conducts because it has delocalised electrons; its layers can slide. Metals conduct through mobile delocalised electrons. Avoid saying that all covalent substances have low melting points: giant structures are an exception."]
+ ],
+ "GCSE|Physics|Energy":[
+  ["Energy transfers and stores","Describe energy as moving between stores, for example from a chemical store in fuel to a kinetic store and thermal stores in an engine and surroundings. Energy is conserved overall, but transfers to the surroundings can make it less useful for the intended task."],
+  ["Efficiency and dissipation","Efficiency = useful energy transferred / total energy supplied x 100%. The same ratio can use power instead of energy. Dissipated energy spreads into the surroundings, often as heating or sound. Insulation, lubrication or streamlining can reduce some unwanted transfers, but no real device is perfectly efficient."],
+  ["Power and energy calculations","Power is the rate of energy transfer: P = E / t, so E = P x t. Use watts for power, joules for energy and seconds for time. A 60 W device operating for 10 s transfers 600 J. Show the equation, substitution and unit so a reader can follow the calculation."]
+ ],
+ "GCSE|Physics|Electricity":[
+  ["Series and parallel circuits","In a series circuit, current is the same at every point and supply potential difference is shared between components. In parallel branches, potential difference across each branch is the same as the supply; current splits between branches. Adding a parallel branch reduces the total resistance of the circuit."],
+  ["Current, charge and potential difference","Current is charge flow per second: Q = I x t. Potential difference is energy transferred per unit charge: E = Q x V. Use seconds, amperes, coulombs, volts and joules consistently. A larger current means more charge passes a point each second."],
+  ["Resistance and component graphs","Resistance = potential difference / current, R = V / I. For an ohmic resistor at constant temperature, current is proportional to potential difference, giving a straight-line graph through the origin. A filament lamp heats up as current increases, so its resistance rises and the graph curves. State which quantity is on each graph axis."]
+ ],
+ "GCSE|Physics|Atomic structure":[
+  ["Nuclear equations","In a nuclear equation, conserve both nucleon number (top number) and proton number (bottom number). Alpha emission reduces nucleon number by 4 and proton number by 2. In beta-minus emission, a neutron becomes a proton and an electron, so nucleon number stays the same and proton number rises by 1."],
+  ["Contamination and irradiation","Contamination means radioactive material gets on or inside an object; it can continue emitting radiation until removed or decayed. Irradiation means exposure to radiation from a source without radioactive material being transferred. Distinguishing them helps explain relative risks and safe handling."],
+  ["Use half-life with data","Count how many half-lives have passed, then halve the starting activity or number of undecayed nuclei that many times. If 800 Bq has a half-life of 2 hours, after 6 hours three halvings give 100 Bq. A decay graph is curved, so equal time intervals do not mean equal activity drops."]
+ ],
+ "GCSE|Geography|Natural hazards":[
+  ["Plate margins and hazards","At a constructive margin, plates move apart and magma can rise; at a destructive margin, one plate may be forced beneath another; at a conservative margin, plates slide past and can lock before releasing energy. The location and type of margin help explain the likely hazard, but local impacts vary."],
+  ["Risk, vulnerability and impacts","Hazard risk depends on the event and on exposure and vulnerability. Population density, building quality, wealth, governance, preparation and access to emergency services affect how severe impacts may be. Separate primary impacts from secondary impacts that follow, such as landslides, fires or disrupted water supplies."],
+  ["Managing hazard risk","Monitoring, warning systems, education, land-use planning, building design and emergency response can reduce deaths and damage. Compare their costs, speed, reliability and who can access them. A strong case-study answer uses accurate place-specific evidence from the examples required by your own course."]
+ ],
+ "GCSE|History|Medicine through time":[
+  ["Explain change through factors","When explaining a development, consider knowledge, technology, individuals, government, religion, war, communication and living conditions. Factors often combine: a discovery may be possible because of new technology, then adopted because institutions or governments support it."],
+  ["Change, continuity and significance","A development can be important without transforming everyday treatment immediately. Ask how far practice changed, how many people it reached, whether older ideas continued and how long the effect lasted. Support a judgement with a before-and-after comparison and specific evidence from the period studied."],
+  ["Sources and interpretations","Use a source's precise content, then consider who made it, when, why and what it can reveal. Provenance helps judge usefulness but does not automatically prove truth or bias. For an interpretation, identify its argument and test it against relevant evidence and other possible explanations."]
+ ],
+ "A-Level|Mathematics|Proof":[
+  ["Choose a proof method","Use direct proof when definitions and algebra lead to the result. Use contradiction by assuming the opposite and deriving something impossible. Use exhaustion only when the possible cases form a finite, complete list. State the method clearly and show each logical step."],
+  ["Proof with integers and parity","An even integer can be written as 2k and an odd integer as 2k + 1 for integer k. For example, the sum of two odd integers is (2a + 1) + (2b + 1) = 2(a + b + 1), which is even. Define variables as integers so the reasoning applies generally."],
+  ["Counterexamples and notation","One counterexample is enough to disprove a universal claim. For example, the claim that n squared is greater than n for every positive integer fails at n = 1 because 1 squared equals 1. A few examples can support a conjecture but cannot prove it for all values. Use implication symbols only when the logic truly follows."]
+ ],
+ "A-Level|Economics|Introduction to economics":[
+  ["Factors of production","The main factors of production are land (natural resources), labour (human effort), capital (man-made means of production) and enterprise (organising resources and taking risks). Their availability and quality affect what an economy can produce."],
+  ["Using a production possibility frontier","A PPF shows the maximum possible output combinations of two goods with current resources and technology. A point on the curve is productively efficient; a point inside may show unused resources; a point outside is unattainable now. A shift out can represent more resources or improved productivity."],
+  ["Positive and normative statements","A positive statement can be tested against evidence, such as a claim that a tax reduces sales. A normative statement expresses a value judgement, such as saying the tax is unfair. Distinguishing them helps separate evidence-based analysis from opinions about what policy should do."]
+ ],
+ "A-Level|Economics|Supply and demand":[
+  ["Movement along a curve or a shift","A change in the good's own price causes movement along a demand or supply curve. A change in another influence shifts the whole curve. Demand can shift with income, tastes or substitutes; supply can shift with costs, technology or indirect taxes. State the cause before describing the diagram."],
+  ["Shortages and surpluses","If price is below equilibrium, quantity demanded exceeds quantity supplied, creating excess demand. Buyers compete or sellers respond, creating upward pressure on price. Above equilibrium, excess supply creates downward pressure. Explain the adjustment process rather than only naming the imbalance."],
+  ["When both curves change","A demand increase tends to raise equilibrium price and quantity; a supply increase tends to lower price and raise quantity. If both change, the effect on one outcome may be uncertain without knowing the relative sizes. A good answer identifies what can be concluded and what depends on the diagram or evidence."]
+ ],
+ "A-Level|Economics|Macroeconomic objectives":[
+  ["Objectives can conflict","Common macroeconomic aims include stable prices, sustainable growth, low unemployment and a manageable external position. A policy may help one aim while making another harder in the short run. Explain the transmission mechanism and time period rather than claiming every policy has one guaranteed effect."],
+  ["Real and nominal measures","Nominal GDP is measured at current prices; real GDP adjusts for price changes to show changes in output more clearly. A rise in nominal GDP alone does not prove that more goods and services were produced. Growth rates describe percentage changes over a stated period."],
+  ["Inflation and unemployment measures","Inflation tracks changes in a price index, while unemployment statistics depend on the chosen definition and method. Each measure has limits: an average index may not match every household's experience, and headline unemployment may not show underemployment. State the measure used when evaluating evidence."]
+ ],
+ "A-Level|Psychology|Social influence":[
+  ["Why people conform","Normative social influence is linked to acceptance and avoiding rejection; informational social influence is linked to uncertainty and wanting a correct answer. Either may affect public behaviour, private belief or both. Use the situation and evidence to explain which process is more likely."],
+  ["Compliance, identification and internalisation","Compliance is usually a public change without private agreement. Identification occurs when someone adopts a group's behaviour because membership matters, while internalisation is a deeper private acceptance. These are useful distinctions, but real behaviour can involve more than one influence."],
+  ["Evaluating social-influence evidence","Consider how the study measured conformity or obedience, who took part, whether the situation was realistic, and whether participants knew the study's purpose. Strengths can include control and repeatability; limits can include demand characteristics and applying findings to people in different settings."]
+ ],
+ "A-Level|Psychology|Relationships":[
+  ["Compare relationship explanations","Social Exchange Theory focuses on perceived rewards and costs; Equity Theory adds whether contributions and outcomes feel fair; the Investment Model considers satisfaction, alternatives and investment. Filter accounts describe how partner selection may narrow over time. Keep each explanation distinct when comparing them."],
+  ["Use theories carefully","Theories can help organise evidence, but relationships are complex and affected by culture, circumstances and individual differences. Avoid treating a model as a rule that predicts every couple. When evaluating evidence, ask how researchers defined satisfaction, commitment or investment and whether the sample was representative."],
+  ["Build an evaluation paragraph","Make a specific claim about what an explanation accounts for, support it with evidence from the studies on your course, and explain a limitation such as method, sample or cultural context. Finish by saying how the limitation affects the conclusion rather than simply writing that the study was biased."]
+ ],
+ "A-Level|Psychology|Research methods":[
+  ["Operationalise variables","Turn an abstract idea into a measurable procedure. Instead of measuring 'memory' generally, a study might record the number of words recalled after a set interval. A clear operational definition helps another researcher repeat the method and shows exactly what the result represents."],
+  ["Choose a design and sample","Independent groups use different participants in each condition; repeated measures use the same participants; matched pairs use participants paired on relevant characteristics. Sampling methods affect who is represented. Consider order effects, participant variables, time and practical limits when choosing."],
+  ["Reliability, validity and ethics","Reliability is consistency; validity is whether the method supports the intended conclusion. Standardised instructions and a suitable pilot can improve consistency. Informed consent, the right to withdraw, protection from harm, confidentiality and debriefing guide ethical research; explain how they apply in the actual study."]
+ ],
+ "A-Level|Biology|Biological molecules":[
+  ["Monomers, polymers and reactions","A condensation reaction joins molecules and releases water; hydrolysis uses water to break a bond. Monosaccharides form disaccharides and polysaccharides through glycosidic bonds, while amino acids form polypeptides through peptide bonds. Naming the bond and reaction helps explain how a molecule is built or digested."],
+  ["Protein structure and function","A protein's amino-acid sequence determines how it folds into a particular shape. Interactions between parts of the chain help maintain its structure. The shape creates binding or catalytic properties; a change in pH or temperature can alter the shape and reduce function. Distinguish a peptide bond from weaker interactions that help maintain folding."],
+  ["Food tests and evidence","Common tests include iodine solution for starch, Benedict's reagent with heating for reducing sugars, Biuret reagent for protein and an emulsion test for lipids. Record the starting colour, procedure and positive result accurately. Follow your course's required method and safety instructions; a colour change is evidence, not an explanation by itself."]
+ ],
+ "A-Level|Biology|Cells":[
+  ["Cell features and scale","Eukaryotic cells contain a nucleus and membrane-bound organelles; prokaryotic cells are smaller and have no nucleus, with DNA in the cytoplasm and sometimes plasmids. When comparing cell structures, link each feature to its role. Check which organelles and levels of detail your selected AQA specification requires."],
+  ["Cell fractionation method","A sample is homogenised to break cells open, then filtered to remove large debris. The filtrate is centrifuged; heavier components form a pellet first, and the supernatant can be spun faster to collect smaller components. Cold, buffered, isotonic conditions help limit enzyme activity, pH changes and osmotic damage."],
+  ["Microscope calculations and evaluation","Magnification = image size / actual size; convert both lengths to the same unit first. In an electron micrograph, a scale bar can be used to estimate actual dimensions. Explain why an image's apparent size is not the object's real size, and quote a suitable unit such as micrometres or nanometres."]
+ ],
+ "A-Level|Chemistry|Atomic structure":[
+  ["Electron configuration","Electrons occupy orbitals in subshells such as s and p, which have different capacities. The order of filling follows increasing energy, so use the configuration convention taught by your course and check for stated exceptions. Ions form by removing or adding electrons; write the charge and electron count clearly."],
+  ["Ionisation energy","First ionisation energy is the energy needed to remove one electron from each atom in one mole of gaseous atoms, forming one mole of gaseous 1+ ions. It is endothermic. Across a period, nuclear charge and shielding influence attraction; an anomaly may reflect subshell energy or electron pairing."],
+  ["Mass spectra and isotopes","Isotopes have the same proton number but different neutron numbers. A mass spectrum can show isotope peaks; relative abundance is related to peak intensity. Calculate relative atomic mass as sum(mass x abundance) / sum(abundance), and state the units or relative nature appropriate to the quantity."]
+ ],
+ "A-Level|Sociology|Education":[
+  ["Ways to explain education","Structural accounts examine how institutions and social class, gender or ethnicity shape patterns. Interactionist accounts study everyday processes such as labelling and expectations. Use theories as explanations to test against evidence, not as claims that all students experience school in the same way."],
+  ["School processes and outcomes","Setting, teacher expectations, discipline, curriculum choices and access to resources can shape students' experiences. Distinguish an observed pattern from a proposed cause: evidence that outcomes differ does not by itself prove one school process caused the difference."],
+  ["Build a balanced essay","Define the key concept, explain a relevant view, apply it to the question, then evaluate with another perspective or evidence. Consider class, gender and ethnicity where relevant, and note differences within groups. Keep the conclusion tied to the question and avoid unsupported generalisations."]
+ ],
+ "A-Level|Sociology|Research methods":[
+  ["Methods and data","Questionnaires and structured interviews can collect comparable answers from many people; unstructured interviews and observations can give richer detail. Decide whether the question needs quantitative patterns, qualitative meaning or both. Every method involves trade-offs in access, time, response and researcher influence."],
+  ["Sampling and representativeness","A sample is the group studied; a sampling frame is the list from which it is selected. Random and stratified methods can improve coverage when a good frame exists, while opportunity or snowball samples may be easier to access but less representative. Explain the likely effect on the conclusion."],
+  ["Evaluate evidence in context","Assess reliability, validity, representativeness, ethics and practicality in relation to the actual research question. An anonymous questionnaire may reduce pressure to give approved answers but can have low response rates. Ethical care includes informed consent, privacy, avoiding harm and the right to withdraw."]
+ ],
+ "A-Level|Geography|Water and carbon cycles":[
+  ["Stores, flows and systems","A drainage basin or carbon cycle can be modelled as an open system with inputs, outputs, stores and transfers. A budget compares inputs and outputs over time. A store's size is not the same as its flow rate; name the direction and process when describing a transfer."],
+  ["Water-cycle pathways","Rain can be intercepted by vegetation, infiltrate into soil, percolate into rock, move as surface runoff or throughflow, and return to the atmosphere through evaporation and transpiration. Climate, soil, slope and land cover alter these pathways. Use a labelled system diagram to show links rather than memorising isolated terms."],
+  ["Carbon and feedback","Carbon is stored in the atmosphere, oceans, vegetation, soils and rocks. Photosynthesis transfers carbon into biomass; respiration, decomposition and combustion can return it to the atmosphere. A feedback amplifies or reduces an initial change. Explain the direction of each link before judging how a system may respond."]
+ ],
+ "A-Level|History|Historical interpretation":[
+  ["Analyse the argument","Identify what an interpretation argues, which factors it emphasises and what evidence or assumptions support it. Separate the historian's main claim from examples used to illustrate it. Then compare the argument with the question and with other explanations."],
+  ["Use context and evidence","Context can explain why a historian asked particular questions or had access to particular evidence; it does not automatically make an interpretation reliable or unreliable. Test its claims using precise evidence from the period and explain whether the evidence supports, qualifies or challenges them."],
+  ["Reach a supported judgement","Weigh what the interpretation explains well against what it overlooks. Consider scope, evidence, alternative causes and change over time. A judgement should answer the question directly and follow from the evidence discussed, not introduce a new claim in the final sentence."]
+ ]
+};
+
 function getNotes(){
 
  const specific=getTopicContent();
- if(specific?.notes)return specific.notes;
+ if(!specific?.notes)return null;
 
-  return null;
+ const extra=expandedNotes[[currentLevel,currentSubject,currentTopic].join("|")]||[];
+ return [...specific.notes,...extra];
 
 }
 
