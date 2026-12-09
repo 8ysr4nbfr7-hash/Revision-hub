@@ -44,7 +44,7 @@ p{line-height:1.6}
 
 .level,.subject,.topic,.tool,.panel{background:var(--panel);border:1px solid #302947;border-radius:16px;padding:22px}
 
-.level{background:linear-gradient(145deg,#211a3b,#131124);cursor:pointer}
+.level{background:linear-gradient(145deg,#211a3b,#131124)}
 
 .level:hover,.subject:hover,.topic:hover{border-color:var(--purple);transform:translateY(-2px)}
 
@@ -110,7 +110,15 @@ input::placeholder{color:var(--muted)}
 
 .quiz-option.wrong{background:#632d39;border-color:var(--red)}
 
+.quiz-option:disabled{opacity:.8}
+
+.quiz-option.correct:disabled,.quiz-option.wrong:disabled{opacity:1}
+
 .feedback{padding:13px;border-radius:9px;margin:12px 0;background:var(--panel2)}
+
+.feedback.correct{border:1px solid var(--green);background:#123c30}
+
+.feedback.incorrect{border:1px solid var(--red);background:#482530}
 
 .stat{font-size:27px;font-weight:bold;color:var(--cyan)}
 
@@ -166,23 +174,23 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid #2
 
  <div class="levels">
 
-  <div class="level" role="button" tabindex="0" onclick="chooseLevel('GCSE')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();chooseLevel('GCSE')}">
+  <div class="level">
 
    <div class="emoji">📚</div><h2>GCSE</h2>
 
    <p>Build your knowledge and prepare for your GCSE exams.</p>
 
-   <button>Explore GCSE →</button>
+    <button onclick="chooseLevel('GCSE')">Explore GCSE →</button>
 
   </div>
 
-  <div class="level" role="button" tabindex="0" onclick="chooseLevel('A-Level')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();chooseLevel('A-Level')}">
+  <div class="level">
 
    <div class="emoji">🎓</div><h2>A-Level</h2>
 
    <p>Explore subjects, master key concepts and practise exam skills.</p>
 
-   <button>Explore A-Level →</button>
+    <button onclick="chooseLevel('A-Level')">Explore A-Level →</button>
 
   </div>
 
@@ -520,29 +528,38 @@ const coreCourseContent={
 };
 
 function getTopicContent(){
- return courseContent[topicKey(currentSubject,currentTopic)]||coreCourseContent[[currentLevel,currentSubject,currentTopic].join("|")];
+ const specific=courseContent[topicKey(currentSubject,currentTopic)];
+ if(specific)return {...specific,scope:"board"};
+ const core=coreCourseContent[[currentLevel,currentSubject,currentTopic].join("|")];
+ if(core)return {...core,scope:"core"};
+ if(notes[currentTopic]&&flashcards[currentTopic]&&quizBank[currentTopic])return {notes:notes[currentTopic],cards:flashcards[currentTopic],quiz:quizBank[currentTopic],scope:"shared"};
+ return null;
 }
 
-let currentLevel="",currentSubject="",currentTopic="",activeTool="",flashIndex=0,showAnswer=false,quizIndex=0,quizScore=0,quizAnswered=false;
+let currentLevel="",currentSubject="",currentTopic="",activeTool="",flashIndex=0,showAnswer=false,quizIndex=0,quizScore=0,quizAnswered=false,quizSelectedIndex=-1,quizRecorded=false,quizResultSaved=true;
 
 const boards=["AQA","Pearson Edexcel","OCR"];
-let currentBoard=localStorage.getItem("revisemateBoard")||"AQA";
-
-let completed=JSON.parse(localStorage.getItem("revisemateCompleted")||"[]");
-
-let quizResults=JSON.parse(localStorage.getItem("revisemateQuizResults")||"{}");
+function readStoredValue(key){try{return localStorage.getItem(key)}catch(error){return null}}
+function writeStoredValue(key,value){try{localStorage.setItem(key,value);return true}catch(error){return false}}
+function readStoredJSON(key,fallback,valid){
+ try{const value=JSON.parse(readStoredValue(key)||"null");return valid(value)?value:fallback}catch(error){return fallback}
+}
+let currentBoard=boards.includes(readStoredValue("revisemateBoard"))?readStoredValue("revisemateBoard"):"AQA";
+let completed=readStoredJSON("revisemateCompleted",[],Array.isArray).filter(key=>typeof key==="string");
+let quizResults=readStoredJSON("revisemateQuizResults",{},value=>value&&typeof value==="object"&&!Array.isArray(value));
 
 const $=id=>document.getElementById(id);
 
-function saveProgress(){localStorage.setItem("revisemateCompleted",JSON.stringify(completed));localStorage.setItem("revisemateQuizResults",JSON.stringify(quizResults));updateProgress()}
+function saveProgress(){const completionsSaved=writeStoredValue("revisemateCompleted",JSON.stringify(completed));const resultsSaved=writeStoredValue("revisemateQuizResults",JSON.stringify(quizResults));updateProgress();return completionsSaved&&resultsSaved}
 
 function topicKey(subject,topic){return [currentLevel,currentBoard,subject,topic].join("|")}
 
-function isTopicComplete(subject,topic){return completed.includes(topicKey(subject,topic))||completed.includes(subject+"|"+topic)}
+function isTopicComplete(subject,topic){return completed.includes(topicKey(subject,topic))}
 
 function changeBoard(board){
  if(!boards.includes(board))return;
- currentBoard=board;localStorage.setItem("revisemateBoard",board);
+ if(board!==currentBoard&&activeTool==="quiz"){quizIndex=0;quizScore=0;quizAnswered=false;quizSelectedIndex=-1;quizRecorded=false}
+ currentBoard=board;writeStoredValue("revisemateBoard",board);
  if($("homeBoard"))$("homeBoard").value=board;
  if($("boardSelect"))$("boardSelect").value=board;
  if($("boardHelp"))$("boardHelp").textContent=board+" selected · progress is saved separately for each level, board, subject and topic.";
@@ -550,37 +567,50 @@ function changeBoard(board){
  updateProgress();
 }
 
-function updateProgress(){
-
- const catalogue=currentLevel?{[currentLevel]:levelTopicData[currentLevel]}:levelTopicData;
+function countCompleted(level){
  let total=0,done=0;
- Object.entries(catalogue).forEach(([level,levelSubjects])=>{
-  Object.entries(levelSubjects).forEach(([subject,topics])=>topics.forEach(topic=>{
-   total++;if(currentLevel?completed.includes([level,currentBoard,subject,topic].join("|"))||(!currentLevel&&isTopicComplete(subject,topic)):completed.includes([level,currentBoard,subject,topic].join("|")))done++;
-  }));
- });
+ Object.entries(levelTopicData[level]).forEach(([subject,topics])=>topics.forEach(topic=>{
+  total++;if(completed.includes([level,currentBoard,subject,topic].join("|")))done++;
+ }));
+ return {total,done};
+}
 
+function updateProgress(){
+ const levels=Object.keys(levelTopicData).map(countCompleted);
+ const total=levels.reduce((sum,item)=>sum+item.total,0);
+ const done=levels.reduce((sum,item)=>sum+item.done,0);
+ const attemptsForLevel=level=>Object.entries(quizResults).reduce((sum,[key,result])=>{
+  const parts=key.split("|");
+  if(parts.length!==4||parts[0]!==level||parts[1]!==currentBoard||!result||typeof result!=="object")return sum;
+  return sum+(Number.isFinite(result.attempts)?result.attempts:1);
+ },0);
  const percent=total?Math.round(done/total*100):0;
-
  $("homeProgress").textContent=percent+"%";
-
  $("homeBar").style.width=percent+"%";
-
- $("homeStats").textContent=done+" of "+total+" topics completed · "+Object.keys(quizResults).length+" quizzes attempted · "+(currentLevel||"all levels")+" · "+currentBoard;
-
+ $("homeStats").textContent=done+" of "+total+" topics completed · GCSE "+levels[0].done+"/"+levels[0].total+" topics, "+attemptsForLevel("GCSE")+" quiz attempts · A-Level "+levels[1].done+"/"+levels[1].total+" topics, "+attemptsForLevel("A-Level")+" quiz attempts · "+currentBoard;
 }
 
 function migrateLegacyProgress(){
- if(localStorage.getItem("revisemateProgressMigrated"))return;
+ if(readStoredValue("revisemateProgressMigrated"))return;
+ const legacyCandidates=key=>{
+  const parts=key.split("|");if(parts.length!==2)return [];
+  const [,topic]=parts;
+  return Object.entries(levelTopicData).flatMap(([level,subjectsForLevel])=>Object.entries(subjectsForLevel).flatMap(([subject,topics])=>{
+   const matchesLegacyName=parts[0]===subject||(parts[0]==="Mathematics"&&level==="GCSE"&&subject==="Maths");
+   return matchesLegacyName&&topics.includes(topic)?[[level,subject,topic]]:[];
+  }));
+ };
  const migrateKey=key=>{
   const parts=key.split("|");
-  if(parts.length!==2)return key;
-  const subject=currentLevel==="GCSE"&&parts[0]==="Mathematics"?"Maths":parts[0];
-  return [currentLevel,currentBoard,subject,parts[1]].join("|");
+  if(parts.length===4&&Object.keys(levelTopicData).includes(parts[0])&&boards.includes(parts[1]))return key;
+  const matches=legacyCandidates(key);
+  return matches.length===1?[matches[0][0],currentBoard,matches[0][1],matches[0][2]].join("|"):null;
  };
- completed=[...new Set(completed.map(migrateKey))];
- quizResults=Object.fromEntries(Object.entries(quizResults).map(([key,value])=>[migrateKey(key),value]));
- localStorage.setItem("revisemateProgressMigrated","true");
+ completed=[...new Set(completed.map(migrateKey).filter(Boolean))];
+ quizResults=Object.fromEntries(Object.entries(quizResults).flatMap(([key,value])=>{
+  const migrated=migrateKey(key);return migrated?[[migrated,value]]:[];
+ }));
+ writeStoredValue("revisemateProgressMigrated","true");
  saveProgress();
 }
 
@@ -634,23 +664,26 @@ function openSubject(subject){
 
  $("detail").classList.add("hidden");$("detail").innerHTML="";
 
- const topics=levelTopicData[currentLevel]?.[subject]||[];
+  const topics=levelTopicData[currentLevel]?.[subject]||[];
 
  $("topicList").innerHTML="";
+  const previousTopic=currentTopic;
 
- topics.forEach((topic,i)=>{
-
+  topics.forEach((topic,i)=>{
+  currentTopic=topic;
  const done=isTopicComplete(subject,topic);
+  const hasPack=Boolean(getTopicContent());
 
  const card=document.createElement("div");card.className="topic";
 
- card.innerHTML=`<span class="pill">${done?"✓ COMPLETED":"TOPIC "+(i+1)}</span><h3>${topic}</h3><p>Notes, flashcards and quiz practice.</p><button>${done?"Revise again":"Start revising"} →</button>`;
+  card.innerHTML=`<span class="pill">${done?"✓ COMPLETED":hasPack?"REVISION PACK AVAILABLE":"CONTENT NOT READY"}</span><h3>${topic}</h3><p>${hasPack?"Open the available notes, flashcards and quiz.":"Topic-specific notes, flashcards and quiz are not available yet."}</p><button class="${hasPack?"":"secondary"}">${hasPack?(done?"Revise again":"Open revision pack") : "View content status"} →</button>`;
 
  card.querySelector("button").onclick=()=>showTopic(topic);
 
  $("topicList").appendChild(card)
 
  });
+  currentTopic=previousTopic;
 
  window.scrollTo(0,0)
 
@@ -658,7 +691,7 @@ function openSubject(subject){
 
 function showTopic(topic){
 
- currentTopic=topic;activeTool="notes";
+  currentTopic=topic;activeTool=getTopicContent()?"notes":"";
 
  $("detail").classList.remove("hidden");
 
@@ -671,9 +704,7 @@ function getNotes(){
  const specific=getTopicContent();
  if(specific?.notes)return specific.notes;
 
- if(notes[currentTopic])return notes[currentTopic];
-
- return [[currentTopic,"AQA, Pearson Edexcel and OCR organise this topic differently. Use the key ideas below as a revision checklist and compare them with the specification for your course."],["Build your explanation","Define the key terms, explain how the process or idea works, and connect each step using accurate subject vocabulary."],["Apply and review","Practise an exam-style question on this topic. Check that your answer uses evidence, examples, calculations or evaluation where the question requires them."]];
+  return null;
 
 }
 
@@ -682,7 +713,7 @@ function getCards(){
  const specific=getTopicContent();
  if(specific?.cards)return specific.cards;
 
- return flashcards[currentTopic]||[["What is a key term in "+currentTopic+"?","Define a key term from your class notes, then check it against your course specification."],["How does "+currentTopic+" work?","Explain the main process or argument in a logical order, using subject vocabulary."],["How could you apply "+currentTopic+"?","Use a relevant example, piece of evidence, calculation or exam question from your course."]];
+  return null;
 
 }
 
@@ -691,11 +722,7 @@ function getQuiz(){
  const specific=getTopicContent();
  if(specific?.quiz)return specific.quiz;
 
- return quizBank[currentTopic]||[
- ["Which source should you use to check the required detail for "+currentTopic+"?","Your exam-board specification",["A random revision list","Your exam-board specification","A different qualification's notes"],"Specifications vary by board and course. Check the one selected for your qualification."],
- ["What helps you explain "+currentTopic+" clearly?","Use accurate terms and explain the links between ideas",["List unrelated facts","Use accurate terms and explain the links between ideas","Leave out the evidence"],"Strong answers use accurate subject vocabulary and connect it to the question."],
- ["What is a useful final check after revising "+currentTopic+"?","Try an exam-style question and review the mark scheme",["Reread only the title","Try an exam-style question and review the mark scheme","Skip the topic"],"Retrieval practice and feedback help you find what to review next."]
- ];
+  return null;
 
 }
 
@@ -703,7 +730,15 @@ function renderTool(){
 
  const d=$("detail");
 
- let html=`<div class="tag">${currentLevel.toUpperCase()} · ${currentBoard.toUpperCase()} · ${currentSubject.toUpperCase()}</div><h2>${currentTopic}</h2><p class="muted">Use your selected board's specification to confirm required detail. ReviseMate keeps your progress organised by course and board.</p>
+  if(!getTopicContent()){
+   d.innerHTML=`<div class="tag">${currentLevel.toUpperCase()} · ${currentBoard.toUpperCase()} · ${currentSubject.toUpperCase()}</div><h2>${currentTopic}</h2><div class="panel" role="status"><h3>Topic pack not available yet</h3><p>We have not written topic-specific notes, flashcards or quiz questions for this topic. ReviseMate is showing this clearly instead of presenting generic prompts as course material.</p><p class="muted">Use your teacher's resources and the ${currentBoard} specification for your ${currentLevel} course while this pack is being prepared.</p></div>`;
+   return;
+  }
+
+  const pack=getTopicContent();
+  const scopeNote=pack.scope==="board"?"This pack is written for the selected course and board.":"Core revision content · check your selected board's specification for exact coverage and required detail.";
+
+  let html=`<div class="tag">${currentLevel.toUpperCase()} · ${currentBoard.toUpperCase()} · ${currentSubject.toUpperCase()}</div><h2>${currentTopic}</h2><p class="muted">${scopeNote} Progress is saved separately by qualification, board, subject and topic.</p>
 
  <div class="tabs">
 
@@ -745,15 +780,18 @@ function renderTool(){
 
 }
 
-function setTool(tool){activeTool=tool;flashIndex=0;showAnswer=false;quizIndex=0;quizScore=0;quizAnswered=false;renderTool()}
+function setTool(tool){if(!["notes","flashcards","quiz"].includes(tool)||!getTopicContent())return;activeTool=tool;flashIndex=0;showAnswer=false;quizIndex=0;quizScore=0;quizAnswered=false;quizSelectedIndex=-1;quizRecorded=false;quizResultSaved=true;renderTool()}
 
 function markComplete(){
 
  const key=topicKey(currentSubject,currentTopic);
 
- if(!completed.includes(key)){completed.push(key);saveProgress()}
+  if(!completed.includes(key))completed.push(key);
 
- $("completeMessage").textContent="Saved to your progress!";
+  const saved=saveProgress();
+  $("completeMessage").textContent=saved?"Saved on this device.":"Browser storage is unavailable. Progress will be lost when you close this tab.";
+  const card=[...document.querySelectorAll(".topic")].find(item=>item.querySelector("h3")?.textContent===currentTopic);
+  if(card){card.querySelector(".pill").textContent="✓ COMPLETED";card.querySelector("button").textContent="Revise again →"}
 
 }
 
@@ -764,26 +802,30 @@ function nextCard(){flashIndex=(flashIndex+1)%getCards().length;showAnswer=false
 function quizHTML(){
 
  const qs=getQuiz();
+  const previousResult=quizResults[topicKey(currentSubject,currentTopic)];
+  const previousAttempts=previousResult?.attempts||1;
 
  if(quizIndex>=qs.length){
 
- const key=topicKey(currentSubject,currentTopic);
-
- quizResults[key]={score:quizScore,total:qs.length};
-
- saveProgress();
-
- return `<div class="panel"><h2>Quiz complete!</h2><div class="stat">${quizScore}/${qs.length}</div><p>${quizScore===qs.length?"Excellent work! Perfect score.":quizScore>=2?"Good effort. Review anything you missed.":"Keep practising — you'll improve with revision."}</p><button onclick="setTool('quiz')">Try again</button> <button class="secondary" onclick="setTool('notes')">Review notes</button></div>`;
+  return `<div class="panel"><h2>Quiz complete!</h2><div class="stat">${quizScore}/${qs.length}</div><p>${quizScore===qs.length?"Excellent work! Perfect score.":quizScore>=2?"Good effort. Review anything you missed.":"Keep practising — you'll improve with revision."}</p><p class="muted">${quizResultSaved?"Latest result saved":"Could not save the latest result in this browser"} for this ${currentLevel} · ${currentBoard} topic. Completed attempts: ${previousAttempts}.</p><button onclick="setTool('quiz')">Try again</button> <button class="secondary" onclick="setTool('notes')">Review notes</button></div>`;
 
  }
 
  const q=qs[quizIndex];
 
  let h=`<p class="muted">Question ${quizIndex+1} of ${qs.length} · Score: ${quizScore}</p><h3>${q[0]}</h3>`;
+  if(quizIndex===0&&!quizAnswered&&previousResult)h+=`<p class="muted">Previous result for this course and board: ${previousResult.score}/${previousResult.total} across ${previousAttempts} completed attempt${previousAttempts===1?"":"s"}.</p>`;
 
- q[2].forEach((option,index)=>h+=`<button class="quiz-option" ${quizAnswered?"disabled":""} onclick="answerQuiz(this,${index})">${option}</button>`);
+  q[2].forEach((option,index)=>{
+   const correctIndex=q[2].indexOf(q[1]);
+   const state=quizAnswered&&index===correctIndex?" correct":quizAnswered&&index===quizSelectedIndex&&index!==correctIndex?" wrong":"";
+   h+=`<button class="quiz-option${state}" ${quizAnswered?"disabled":""} aria-pressed="${quizAnswered&&index===quizSelectedIndex}" onclick="answerQuiz(this,${index})">${option}</button>`;
+  });
 
- if(quizAnswered)h+=`<div class="feedback">${q[3]}</div><button onclick="nextQuestion()">Next question →</button>`;
+  if(quizAnswered){
+   const correct=quizSelectedIndex===q[2].indexOf(q[1]);
+   h+=`<div class="feedback ${correct?"correct":"incorrect"}" role="status" aria-live="polite"><strong>${correct?"Correct.":"Not quite. The correct answer is "+q[1]+"."}</strong> ${q[3]}</div><button onclick="nextQuestion()">Next question →</button>`;
+  }
 
  return h;
 
@@ -791,25 +833,29 @@ function quizHTML(){
 
 function answerQuiz(btn,optionIndex){
 
- if(quizAnswered)return;quizAnswered=true;
+  if(quizAnswered)return;
 
  const q=getQuiz()[quizIndex];
 
- document.querySelectorAll(".quiz-option").forEach(b=>{
-
- b.disabled=true;
-
- if(b.textContent===q[1])b.classList.add("correct");
-
- });
-
- if(q[2][optionIndex]===q[1])quizScore++;else btn.classList.add("wrong");
+  if(!q||!Number.isInteger(optionIndex)||optionIndex<0||optionIndex>=q[2].length)return;
+  quizSelectedIndex=optionIndex;quizAnswered=true;
+  if(q[2][optionIndex]===q[1])quizScore++;
 
  renderTool()
 
 }
 
-function nextQuestion(){quizIndex++;quizAnswered=false;renderTool()}
+function nextQuestion(){
+ if(!quizAnswered)return;
+ const total=getQuiz().length;
+ quizIndex++;quizAnswered=false;quizSelectedIndex=-1;
+ if(quizIndex>=total&&!quizRecorded){
+  const key=topicKey(currentSubject,currentTopic),previous=quizResults[key];
+  quizResults[key]={score:quizScore,total,attempts:(Number.isFinite(previous?.attempts)?previous.attempts:0)+1};
+  quizRecorded=true;quizResultSaved=saveProgress();
+ }
+ renderTool();
+}
 
 function goHome(){
 
@@ -823,7 +869,9 @@ function goDashboard(){
 
 }
 
-updateProgress();
+ migrateLegacyProgress();
+
+ updateProgress();
 
 $("homeBoard").value=currentBoard;
 
