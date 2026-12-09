@@ -8,287 +8,115 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>ReviseMate | Your Revision Hub</title>
 
 <style>
 
-:root {
+:root{--bg:#090812;--panel:#151326;--panel2:#211b38;--purple:#9565ff;--cyan:#55e6e0;--text:#f5f2ff;--muted:#aaa4bf;--green:#65dfa0;--red:#ff777f}
 
-  --bg:#090812;
+*{box-sizing:border-box}
 
-  --panel:#151326;
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 
-  --panel2:#1d1933;
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #28233c;position:sticky;top:0;background:#090812;z-index:5}
 
-  --purple:#9565ff;
+.logo{font-size:24px;font-weight:800}.logo span{color:var(--cyan)}
 
-  --cyan:#55e6e0;
+nav{color:var(--muted);font-size:13px}
 
-  --text:#f5f2ff;
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
 
-  --muted:#aaa4bf;
+.hero{text-align:center;padding:45px 0}
 
-}
+.tag{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:bold}
 
-* {box-sizing:border-box}
+h1{font-size:clamp(34px,7vw,58px);margin:15px 0}
 
-body {
+h1 span{color:var(--purple)}
 
-  margin:0;
+p{line-height:1.6}
 
-  background:var(--bg);
+.muted{color:var(--muted)}
 
-  color:var(--text);
+.levels,.subjects,.topics,.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 
-  font-family:Arial,sans-serif;
+.level,.subject,.topic,.tool,.panel{background:var(--panel);border:1px solid #302947;border-radius:16px;padding:22px}
 
-}
+.level{background:linear-gradient(145deg,#211a3b,#131124);cursor:pointer}
 
-header {
+.level:hover,.subject:hover,.topic:hover{border-color:var(--purple);transform:translateY(-2px)}
 
-  padding:22px 7%;
+.subject,.topic,.tool{cursor:pointer}
 
-  display:flex;
+.emoji,.symbol{font-size:28px}
 
-  justify-content:space-between;
+button,input,select{font:inherit}
 
-  align-items:center;
+button{border:0;border-radius:9px;padding:12px 16px;background:var(--purple);color:white;font-weight:bold;cursor:pointer}
 
-  border-bottom:1px solid #28233c;
+button:hover{filter:brightness(1.12)}
 
-}
+button.secondary{background:var(--panel2);border:1px solid #40365d;color:var(--text)}
 
-.logo {font-size:25px;font-weight:800}
+button.green{background:#176e4b}
 
-.logo span {color:var(--cyan)}
+button:disabled{opacity:.45;cursor:not-allowed}
 
-nav {color:var(--muted);font-size:14px}
+.hidden{display:none!important}
 
-main {max-width:1100px;margin:auto;padding:55px 22px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:25px}
 
-.hero {text-align:center;padding:40px 0 55px}
+.search,input,select{background:var(--panel);border:1px solid #40365d;color:white;padding:13px;border-radius:9px;max-width:100%}
 
-.tag {
+.search{width:100%;margin:14px 0 22px}
 
-  color:var(--cyan);
+input::placeholder{color:var(--muted)}
 
-  letter-spacing:2px;
+.section{margin:28px 0}
 
-  font-size:12px;
+.section h2{margin-bottom:8px}
 
-  font-weight:bold;
+.topic p,.subject p,.tool p{color:var(--muted);font-size:14px}
 
-}
+.progress-track{height:9px;background:#302947;border-radius:20px;overflow:hidden;margin:12px 0}
 
-h1 {font-size:clamp(36px,7vw,62px);margin:18px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0%;transition:width .3s}
 
-h1 span {color:var(--purple)}
+.pill{display:inline-block;background:#29213f;color:var(--cyan);padding:5px 9px;border-radius:20px;font-size:11px}
 
-.hero p {color:var(--muted);font-size:17px;line-height:1.6}
+#detail{margin-top:25px}
 
-.section-title {margin-bottom:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
 
-.section-title p {color:var(--muted)}
+.tabs button.active{background:var(--cyan);color:#111}
 
-.levels {
+.note{background:var(--panel);border-left:3px solid var(--purple);padding:16px;margin:12px 0;border-radius:8px}
 
-  display:grid;
+.note h3{margin-top:0}
 
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+.bullet{color:var(--muted);line-height:1.8}
 
-  gap:22px;
+.flashcard{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#241c40,#151326);border:1px solid #554079;border-radius:16px;padding:25px;margin:18px 0}
 
-}
+.flashcard h2{font-size:23px}
 
-.level {
+.flashcard p{color:var(--muted)}
 
-  background:linear-gradient(145deg,#201a39,#131124);
+.quiz-option{display:block;width:100%;text-align:left;margin:9px 0;background:var(--panel2);border:1px solid #40365d}
 
-  border:1px solid #393052;
+.quiz-option.correct{background:#145b40;border-color:var(--green)}
 
-  padding:30px;
+.quiz-option.wrong{background:#632d39;border-color:var(--red)}
 
-  border-radius:20px;
+.feedback{padding:13px;border-radius:9px;margin:12px 0;background:var(--panel2)}
 
-  cursor:pointer;
+.stat{font-size:27px;font-weight:bold;color:var(--cyan)}
 
-  transition:.2s;
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid #28233c;font-size:13px}
 
-}
-
-.level:hover {transform:translateY(-5px);border-color:var(--purple)}
-
-.level .emoji {font-size:35px}
-
-.level h2 {margin-bottom:8px}
-
-.level p {color:var(--muted);line-height:1.5}
-
-.level button,.back,.search {
-
-  border:0;
-
-  border-radius:10px;
-
-  padding:13px 18px;
-
-  font-weight:bold;
-
-}
-
-.level button {
-
-  background:var(--purple);
-
-  color:white;
-
-  cursor:pointer;
-
-  margin-top:10px;
-
-}
-
-.hidden {display:none!important}
-
-.topline {
-
-  display:flex;
-
-  align-items:center;
-
-  justify-content:space-between;
-
-  gap:15px;
-
-  flex-wrap:wrap;
-
-  margin-bottom:28px;
-
-}
-
-.back {background:var(--panel2);color:white;cursor:pointer}
-
-.search {
-
-  background:var(--panel);
-
-  border:1px solid #393052;
-
-  color:white;
-
-  width:100%;
-
-  max-width:350px;
-
-  outline:none;
-
-}
-
-.subjects {
-
-  display:grid;
-
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-
-  gap:16px;
-
-}
-
-.subject {
-
-  padding:22px;
-
-  background:var(--panel);
-
-  border:1px solid #29243e;
-
-  border-radius:15px;
-
-  cursor:pointer;
-
-  transition:.2s;
-
-}
-
-.subject:hover {border-color:var(--cyan);transform:translateY(-3px)}
-
-.subject .symbol {font-size:25px}
-
-.subject h3 {margin:12px 0 5px}
-
-.subject p {color:var(--muted);font-size:13px}
-
-.topics {
-
-  display:grid;
-
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-
-  gap:15px;
-
-}
-
-.topic {
-
-  background:var(--panel);
-
-  padding:20px;
-
-  border-radius:14px;
-
-  border:1px solid #29243e;
-
-}
-
-.topic p {color:var(--muted);font-size:14px;line-height:1.5}
-
-.topic button {
-
-  background:var(--panel2);
-
-  color:var(--cyan);
-
-  border:1px solid #40365d;
-
-  padding:10px 13px;
-
-  border-radius:8px;
-
-  cursor:pointer;
-
-}
-
-#detail {
-
-  background:var(--panel);
-
-  padding:25px;
-
-  border-radius:16px;
-
-  line-height:1.7;
-
-  margin-top:20px;
-
-}
-
-footer {
-
-  text-align:center;
-
-  color:var(--muted);
-
-  padding:35px 15px;
-
-  border-top:1px solid #28233c;
-
-  margin-top:60px;
-
-  font-size:13px;
-
-}
+@media(max-width:600px){header{padding:15px 5%}nav{display:none}main{padding:22px 15px}.level,.subject,.topic,.tool{padding:18px}}
 
 </style>
 
@@ -298,335 +126,547 @@ footer {
 
 <header>
 
-  <div class="logo">Revise<span>Mate</span></div>
+ <div class="logo">Revise<span>Mate</span></div>
 
-  <nav>Your revision. Your future.</nav>
+ <nav>Your revision. Your future.</nav>
 
 </header>
 
 <main>
 
-  <section id="home">
+<section id="home">
 
-    <div class="hero">
+ <div class="hero">
 
-      <div class="tag">YOUR REVISION JOURNEY STARTS HERE</div>
+  <div class="tag">YOUR REVISION JOURNEY STARTS HERE</div>
 
-      <h1>Study smarter.<br><span>Achieve more.</span></h1>
+  <h1>Study smarter.<br><span>Achieve more.</span></h1>
 
-      <p>Everything you need to revise, practise and prepare for your exams, all in one place.</p>
+  <p class="muted">Your revision, flashcards and quizzes — all in one place.</p>
 
-    </div>
+ </div>
 
-    <div class="section-title">
+ <h2>Choose your level</h2>
 
-      <h2>Choose your level</h2>
+ <p class="muted">Select the qualification you're studying.</p>
 
-      <p>Let's get you to the right revision materials.</p>
+ <div class="levels">
 
-    </div>
+  <div class="level" onclick="chooseLevel('GCSE')">
 
-    <div class="levels">
+   <div class="emoji">📚</div><h2>GCSE</h2>
 
-      <div class="level" onclick="chooseLevel('GCSE')">
+   <p>Build your knowledge and prepare for your GCSE exams.</p>
 
-        <div class="emoji">📚</div>
+   <button>Explore GCSE →</button>
 
-        <h2>GCSE</h2>
+  </div>
 
-        <p>Build your knowledge, practise key topics and prepare for your GCSE exams.</p>
+  <div class="level" onclick="chooseLevel('A-Level')">
 
-        <button>Explore GCSE →</button>
+   <div class="emoji">🎓</div><h2>A-Level</h2>
 
-      </div>
+   <p>Explore subjects, master key concepts and practise exam skills.</p>
 
-      <div class="level" onclick="chooseLevel('A-Level')">
+   <button>Explore A-Level →</button>
 
-        <div class="emoji">🎓</div>
+  </div>
 
-        <h2>A-Level</h2>
+ </div>
 
-        <p>Take your learning further with subject-focused revision and exam preparation.</p>
+ <div class="section panel">
 
-        <button>Explore A-Level →</button>
+  <h2>Your revision progress</h2>
 
-      </div>
+  <div class="stat" id="homeProgress">0%</div>
 
-    </div>
+  <div class="progress-track"><div class="progress-fill" id="homeBar"></div></div>
 
-  </section>
+  <p class="muted" id="homeStats">No topics completed yet. Start revising to build your progress.</p>
 
-  <section id="dashboard" class="hidden">
+ </div>
 
-    <div class="topline">
+</section>
 
-      <button class="back" onclick="goHome()">← Home</button>
+<section id="dashboard" class="hidden">
 
-      <span id="levelLabel" class="tag"></span>
+ <div class="topline">
 
-    </div>
+  <button class="secondary" onclick="goHome()">← Home</button>
 
-    <h1 id="dashboardTitle">Your subjects</h1>
+  <span class="tag" id="levelLabel"></span>
 
-    <p style="color:var(--muted)">Choose a subject to explore its revision topics.</p>
+ </div>
 
-    <br>
+ <h1 id="dashboardTitle">Your subjects</h1>
 
-    <input class="search" id="subjectSearch" placeholder="Search subjects..." oninput="filterSubjects()">
+ <p class="muted">Choose a subject to explore its topics and revision tools.</p>
 
-    <br><br>
+ <input class="search" id="subjectSearch" placeholder="Search subjects..." oninput="filterSubjects()">
 
-    <div class="subjects" id="subjectList"></div>
+ <div class="subjects" id="subjectList"></div>
 
-  </section>
+</section>
 
-  <section id="topicPage" class="hidden">
+<section id="topicPage" class="hidden">
 
-    <div class="topline">
+ <div class="topline">
 
-      <button class="back" onclick="goDashboard()">← Subjects</button>
+  <button class="secondary" onclick="goDashboard()">← Subjects</button>
 
-      <span id="topicLevel" class="tag"></span>
+  <span class="tag" id="topicLevel"></span>
 
-    </div>
+ </div>
 
-    <h1 id="subjectTitle">Subject</h1>
+ <h1 id="subjectTitle">Subject</h1>
 
-    <p style="color:var(--muted)">Choose a topic to start exploring.</p>
+ <p class="muted">Choose a topic to start revising.</p>
 
-    <br>
+ <div class="topics" id="topicList"></div>
 
-    <div class="topics" id="topicList"></div>
+ <div id="detail" class="hidden"></div>
 
-    <div id="detail" class="hidden"></div>
-
-  </section>
+</section>
 
 </main>
 
-<footer>
-
-  ReviseMate © 2026 · Made for students, by students.
-
-</footer>
+<footer>ReviseMate © 2026 · Your revision. Your future.</footer>
 
 <script>
 
-const subjects = {
+const subjects={
 
-  "GCSE": [
+"GCSE":[
 
-    ["➗","Mathematics","Number, algebra, geometry and statistics"],
+["➗","Mathematics","Number, algebra, geometry and statistics"],
 
-    ["📖","English Language","Reading, writing and language analysis"],
+["📖","English Language","Reading, writing and language analysis"],
 
-    ["✍️","English Literature","Texts, poetry and essay skills"],
+["✍️","English Literature","Texts, poetry and essay skills"],
 
-    ["🧬","Biology","Cells, organisms and ecosystems"],
+["🧬","Biology","Cells, organisms and ecosystems"],
 
-    ["⚗️","Chemistry","Atoms, bonding and reactions"],
+["⚗️","Chemistry","Atoms, bonding and reactions"],
 
-    ["⚡","Physics","Energy, forces and electricity"],
+["⚡","Physics","Energy, forces and electricity"],
 
-    ["🌍","Geography","Physical and human geography"],
+["🌍","Geography","Physical and human geography"],
 
-    ["🏛️","History","Historical periods and interpretations"]
+["🏛️","History","Historical periods and interpretations"]],
 
-  ],
+"A-Level":[
 
-  "A-Level": [
+["➗","Mathematics","Pure maths, mechanics and statistics"],
 
-    ["➗","Mathematics","Pure maths, mechanics and statistics"],
+["📈","Economics","Microeconomics and macroeconomics"],
 
-    ["📈","Economics","Microeconomics and macroeconomics"],
+["🧠","Psychology","Approaches, research methods and topics"],
 
-    ["🧠","Psychology","Approaches, research methods and topics"],
+["🧬","Biology","Biological molecules, cells and genetics"],
 
-    ["🧬","Biology","Biological molecules, cells and genetics"],
+["⚗️","Chemistry","Physical, organic and inorganic chemistry"],
 
-    ["⚗️","Chemistry","Physical, organic and inorganic chemistry"],
+["👥","Sociology","Education, families and research methods"],
 
-    ["👥","Sociology","Education, families and research methods"],
+["🌍","Geography","Physical and human systems"],
 
-    ["🌍","Geography","Physical and human systems"],
-
-    ["🏛️","History","Historical themes and interpretations"]
-
-  ]
+["🏛️","History","Historical themes and interpretations"]]
 
 };
 
-const topicData = {
+const topicData={
 
-  "Mathematics":["Number","Algebra","Geometry","Statistics","Probability"],
+"Mathematics":["Number","Algebra","Geometry","Statistics","Probability","Calculus","Trigonometry"],
 
-  "English Language":["Reading skills","Writing skills","Language analysis","Structure"],
+"English Language":["Reading skills","Writing skills","Language analysis","Structure","Creative writing"],
 
-  "English Literature":["Poetry","Shakespeare","Modern texts","Essay writing"],
+"English Literature":["Poetry","Shakespeare","Modern texts","Essay writing","Literary techniques"],
 
-  "Biology":["Cell biology","Organisation","Infection and response","Bioenergetics","Ecology","Genetics"],
+"Biology":["Cell biology","Organisation","Infection and response","Bioenergetics","Ecology","Genetics","Evolution"],
 
-  "Chemistry":["Atomic structure","Bonding","Quantitative chemistry","Chemical changes","Organic chemistry"],
+"Chemistry":["Atomic structure","Bonding","Quantitative chemistry","Chemical changes","Organic chemistry","Rates of reaction"],
 
-  "Physics":["Energy","Electricity","Particle model","Atomic structure","Forces","Waves"],
+"Physics":["Energy","Electricity","Particle model","Atomic structure","Forces","Waves","Magnetism"],
 
-  "Geography":["Natural hazards","Living world","Urban issues","Changing economic world","Resource management"],
+"Geography":["Natural hazards","Living world","Urban issues","Changing economic world","Resource management","Globalisation"],
 
-  "History":["Medicine through time","Elizabethan England","Conflict and tension","Germany"],
+"History":["Medicine through time","Elizabethan England","Conflict and tension","Germany","Historical interpretations"],
 
-  "Economics":["Introduction to economics","Supply and demand","Market failure","Macroeconomic objectives","Aggregate demand and supply","Globalisation"],
+"Economics":["Introduction to economics","Supply and demand","Market failure","Macroeconomic objectives","Aggregate demand and supply","Globalisation","Unemployment","Inflation"],
 
-  "Psychology":["Social influence","Memory","Attachment","Psychopathology","Approaches","Research methods","Relationships"],
+"Psychology":["Social influence","Memory","Attachment","Psychopathology","Approaches","Research methods","Relationships"],
 
-  "Sociology":["Education","Families and households","Research methods","Crime and deviance","Theory and methods"]
+"Sociology":["Education","Families and households","Research methods","Crime and deviance","Theory and methods"]
 
 };
 
-let currentLevel = "";
+const notes={
 
-let currentSubject = "";
+"Cell biology":[
 
-function chooseLevel(level) {
+["Cell structure","Animal cells contain a nucleus, cytoplasm, cell membrane, mitochondria and ribosomes. Plant cells also contain a cell wall, chloroplasts and a permanent vacuole."],
 
-  currentLevel = level;
+["Specialised cells","Cells become specialised to carry out particular functions. For example, red blood cells carry oxygen and root hair cells absorb water and mineral ions."],
 
-  document.getElementById("home").classList.add("hidden");
+["Microscopy","Magnification = image size ÷ actual size. Make sure both measurements use the same units before calculating."]
 
-  document.getElementById("topicPage").classList.add("hidden");
+],
 
-  document.getElementById("dashboard").classList.remove("hidden");
+"Macroeconomic objectives":[
 
-  document.getElementById("levelLabel").textContent = level.toUpperCase();
+["Economic growth","Economic growth is an increase in real national output, usually measured by the percentage change in real GDP."],
 
-  document.getElementById("dashboardTitle").textContent = level + " subjects";
+["Inflation","Inflation is a sustained rise in the general price level. It is commonly measured using the Consumer Prices Index (CPI)."],
 
-  document.getElementById("subjectSearch").value = "";
+["Unemployment","Unemployment occurs when people who are willing and able to work cannot find a job. It can reduce output and increase government spending."],
 
-  renderSubjects(subjects[level]);
+["Balance of payments","The current account records trade in goods and services, primary income and secondary income with the rest of the world."]
+
+],
+
+"Supply and demand":[
+
+["Demand","Demand is the quantity consumers are willing and able to buy at different prices over a period of time, other things equal."],
+
+["Supply","Supply is the quantity producers are willing and able to sell at different prices over a period of time."],
+
+["Equilibrium","Market equilibrium occurs where demand equals supply. A change in demand or supply can change the equilibrium price and quantity."]
+
+],
+
+"Relationships":[
+
+["Social Exchange Theory","Social Exchange Theory suggests people evaluate relationships by comparing rewards and costs. Outcomes are also compared with expectations and alternatives."],
+
+["Equity Theory","Equity Theory focuses on fairness. People may feel dissatisfied if they believe their relationship contributions and rewards are unequal."],
+
+["Rusbult's Investment Model","Commitment is influenced by satisfaction, quality of alternatives and investment size. Greater investment can increase commitment."],
+
+["Filter Theory","Filter Theory suggests partner selection can happen through stages, including social characteristics, similarity of attitudes and complementarity of needs."]
+
+],
+
+"Energy":[
+
+["Energy stores","Energy can be stored in chemical, kinetic, gravitational potential, elastic, thermal, magnetic, electrostatic and nuclear stores."],
+
+["Conservation of energy","Energy cannot be created or destroyed. It is transferred between stores, although some may be dissipated to the surroundings."],
+
+["Power","Power is the rate of energy transfer. Power = energy transferred ÷ time."]
+
+],
+
+"Atomic structure":[
+
+["Atoms","Atoms contain protons and neutrons in the nucleus, with electrons arranged in shells around the nucleus."],
+
+["Subatomic particles","Protons have a positive charge, neutrons have no charge and electrons have a negative charge."],
+
+["Isotopes","Isotopes are atoms of the same element with the same number of protons but different numbers of neutrons."]
+
+],
+
+"Research methods":[
+
+["Hypotheses","A hypothesis is a testable statement predicting a relationship or difference. A directional hypothesis predicts the direction of the result."],
+
+["Variables","The independent variable is changed or categorised by the researcher. The dependent variable is measured."],
+
+["Reliability and validity","Reliability concerns consistency. Validity concerns whether a method measures what it intends to measure."]
+
+]
+
+};
+
+const flashcards={
+
+"Cell biology":[["What is the function of the nucleus?","It contains genetic material and controls the activities of the cell."],["What is the function of mitochondria?","They are the site of aerobic respiration, where energy is released."],["What is the function of ribosomes?","They are where proteins are made."]],
+
+"Macroeconomic objectives":[["What is economic growth?","An increase in real national output, usually measured by real GDP."],["What is inflation?","A sustained increase in the general price level."],["What does GDP measure?","The value of goods and services produced within a country over a period of time."]],
+
+"Relationships":[["What does Social Exchange Theory focus on?","The rewards and costs people perceive in a relationship."],["What are the three factors in Rusbult's model?","Satisfaction, quality of alternatives and investment size."],["What does Equity Theory focus on?","Perceived fairness in the balance of contributions and rewards."]],
+
+"Energy":[["What is power?","The rate at which energy is transferred."],["State the conservation of energy principle.","Energy cannot be created or destroyed; it is transferred between stores."],["What is the unit of energy?","The joule (J)."]],
+
+"Atomic structure":[["What charge does a proton have?","Positive (+1)."],["Where are neutrons found?","In the nucleus."],["What are isotopes?","Atoms of the same element with different numbers of neutrons."]],
+
+"Research methods":[["What is a hypothesis?","A testable prediction."],["What is the independent variable?","The variable changed or categorised by the researcher."],["What is reliability?","The consistency of a measurement or research procedure."]]
+
+};
+
+const quizBank={
+
+"Cell biology":[["Which structure controls cell activities?","Nucleus",["Nucleus","Ribosome","Cell membrane"],"The nucleus contains genetic material and controls cell activities."],["Where does aerobic respiration take place?","Mitochondria",["Cytoplasm","Mitochondria","Ribosomes"],"Mitochondria are the main site of aerobic respiration."],["Which structure is found in plant cells but not animal cells?","Cell wall",["Cell membrane","Cytoplasm","Cell wall"],"Plant cells have a cellulose cell wall."]],
+
+"Macroeconomic objectives":[["What does real GDP measure?","National output adjusted for inflation",["National output adjusted for inflation","The rate of unemployment","The government budget"],"Real GDP adjusts for changes in the price level."],["What is inflation?","A sustained rise in the general price level",["A fall in output","A sustained rise in the general price level","A rise in unemployment"],"Inflation is a sustained rise in the general price level."],["Which index is commonly used to measure UK inflation?","CPI",["GDP","CPI","HDI"],"The Consumer Prices Index is a key UK measure of inflation."]],
+
+"Relationships":[["What does Social Exchange Theory examine?","Rewards and costs",["Rewards and costs","Genetic inheritance","Attachment styles only"],"The theory considers perceived rewards and costs."],["Which is NOT a component of Rusbult's model?","IQ",["Satisfaction","Investment size","IQ"],"The model includes satisfaction, alternatives and investment."],["Equity Theory is mainly concerned with what?","Fairness",["Fairness","Memory","Social class"],"Equity Theory focuses on perceived fairness in relationships."]],
+
+"Energy":[["What is the unit of energy?","Joule",["Watt","Joule","Newton"],"Energy is measured in joules."],["What is power?","Energy transferred per unit time",["Energy transferred per unit time","Total mass","Force multiplied by distance only"],"Power is the rate of energy transfer."],["Can energy be destroyed?","No",["Yes","No","Only in circuits"],"Energy is conserved; it is transferred between stores."]],
+
+"Atomic structure":[["Which particle has a negative charge?","Electron",["Proton","Neutron","Electron"],"Electrons have a negative charge."],["Where are protons found?","Nucleus",["Nucleus","Electron shells","Outside the atom"],"Protons are located in the nucleus."],["What makes isotopes different?","Number of neutrons",["Number of protons","Number of neutrons","Number of electrons only"],"Isotopes have different numbers of neutrons."]],
+
+"Research methods":[["What is a hypothesis?","A testable prediction",["A testable prediction","A conclusion","A sample"],"A hypothesis makes a prediction that can be tested."],["What does reliability mean?","Consistency",["Consistency","Accuracy of the theory","Generalisability"],"Reliability concerns consistency."],["What is the dependent variable?","The variable measured",["The variable changed","The variable measured","The control group"],"The dependent variable is measured by the researcher."]]
+
+};
+
+let currentLevel="",currentSubject="",currentTopic="",activeTool="",flashIndex=0,showAnswer=false,quizIndex=0,quizScore=0,quizAnswered=false;
+
+let completed=JSON.parse(localStorage.getItem("revisemateCompleted")||"[]");
+
+let quizResults=JSON.parse(localStorage.getItem("revisemateQuizResults")||"{}");
+
+const $=id=>document.getElementById(id);
+
+function saveProgress(){localStorage.setItem("revisemateCompleted",JSON.stringify(completed));localStorage.setItem("revisemateQuizResults",JSON.stringify(quizResults));updateProgress()}
+
+function updateProgress(){
+
+ const total=Object.values(topicData).reduce((n,a)=>n+a.length,0);
+
+ const percent=Math.round(completed.length/total*100);
+
+ $("homeProgress").textContent=percent+"%";
+
+ $("homeBar").style.width=percent+"%";
+
+ $("homeStats").textContent=completed.length+" topics completed · "+Object.keys(quizResults).length+" quizzes attempted";
 
 }
 
-function renderSubjects(items) {
+function chooseLevel(level){
 
-  const list = document.getElementById("subjectList");
+ currentLevel=level;
 
-  list.innerHTML = "";
+ $("home").classList.add("hidden");$("topicPage").classList.add("hidden");$("dashboard").classList.remove("hidden");
 
-  items.forEach(item => {
+ $("levelLabel").textContent=level.toUpperCase();$("dashboardTitle").textContent=level+" subjects";
 
-    const card = document.createElement("div");
-
-    card.className = "subject";
-
-    card.innerHTML = `<div class="symbol">${item[0]}</div><h3>${item[1]}</h3><p>${item[2]}</p>`;
-
-    card.onclick = () => openSubject(item[1]);
-
-    list.appendChild(card);
-
-  });
+ $("subjectSearch").value="";renderSubjects(subjects[level]);window.scrollTo(0,0)
 
 }
 
-function filterSubjects() {
+function renderSubjects(items){
 
-  const query = document.getElementById("subjectSearch").value.toLowerCase();
+ $("subjectList").innerHTML="";
 
-  renderSubjects(subjects[currentLevel].filter(s => s[1].toLowerCase().includes(query)));
+ items.forEach(item=>{
 
-}
+ const card=document.createElement("div");card.className="subject";
 
-function openSubject(subject) {
+ card.innerHTML=`<div class="symbol">${item[0]}</div><h3>${item[1]}</h3><p>${item[2]}</p>`;
 
-  currentSubject = subject;
+ card.onclick=()=>openSubject(item[1]);$("subjectList").appendChild(card)
 
-  document.getElementById("dashboard").classList.add("hidden");
-
-  document.getElementById("topicPage").classList.remove("hidden");
-
-  document.getElementById("subjectTitle").textContent = subject;
-
-  document.getElementById("topicLevel").textContent = currentLevel.toUpperCase();
-
-  document.getElementById("detail").classList.add("hidden");
-
-  const topics = topicData[subject] || ["Introduction","Core concepts","Exam practice"];
-
-  const list = document.getElementById("topicList");
-
-  list.innerHTML = "";
-
-  topics.forEach((topic, index) => {
-
-    const card = document.createElement("div");
-
-    card.className = "topic";
-
-    card.innerHTML = `<h3>${index + 1}. ${topic}</h3><p>Explore this topic and build your understanding.</p><button>Explore topic →</button>`;
-
-    card.querySelector("button").onclick = () => showTopic(topic);
-
-    list.appendChild(card);
-
-  });
+ })
 
 }
 
-function showTopic(topic) {
+function filterSubjects(){
 
-  const detail = document.getElementById("detail");
+ const q=$("subjectSearch").value.toLowerCase();
 
-  detail.classList.remove("hidden");
-
-  detail.innerHTML = `
-
-    <div class="tag">REVISION TOPIC</div>
-
-    <h2>${topic}</h2>
-
-    <p>Welcome to your ${topic} revision section for ${currentSubject}.</p>
-
-    <p>We're building this section into a full revision resource, with:</p>
-
-    <ul>
-
-      <li>Clear, specification-aligned revision notes</li>
-
-      <li>Key terms and definitions</li>
-
-      <li>Flashcards to test your knowledge</li>
-
-      <li>Practice questions and quizzes</li>
-
-      <li>Exam tips and revision activities</li>
-
-    </ul>
-
-    <p style="color:var(--cyan)">More revision materials coming soon!</p>
-
-  `;
-
-  detail.scrollIntoView({behavior:"smooth",block:"start"});
+ renderSubjects(subjects[currentLevel].filter(s=>s[1].toLowerCase().includes(q)))
 
 }
 
-function goHome() {
+function openSubject(subject){
 
-  document.getElementById("dashboard").classList.add("hidden");
+ currentSubject=subject;
 
-  document.getElementById("topicPage").classList.add("hidden");
+ $("dashboard").classList.add("hidden");$("topicPage").classList.remove("hidden");
 
-  document.getElementById("home").classList.remove("hidden");
+ $("subjectTitle").textContent=subject;$("topicLevel").textContent=currentLevel.toUpperCase();
+
+ $("detail").classList.add("hidden");$("detail").innerHTML="";
+
+ const topics=topicData[subject]||["Introduction","Core concepts","Exam practice"];
+
+ $("topicList").innerHTML="";
+
+ topics.forEach((topic,i)=>{
+
+ const key=subject+"|"+topic;
+
+ const done=completed.includes(key);
+
+ const card=document.createElement("div");card.className="topic";
+
+ card.innerHTML=`<span class="pill">${done?"✓ COMPLETED":"TOPIC "+(i+1)}</span><h3>${topic}</h3><p>Notes, flashcards and quiz practice.</p><button>${done?"Revise again":"Start revising"} →</button>`;
+
+ card.querySelector("button").onclick=()=>showTopic(topic);
+
+ $("topicList").appendChild(card)
+
+ });
+
+ window.scrollTo(0,0)
 
 }
 
-function goDashboard() {
+function showTopic(topic){
 
-  document.getElementById("topicPage").classList.add("hidden");
+ currentTopic=topic;activeTool="notes";
 
-  document.getElementById("dashboard").classList.remove("hidden");
+ $("detail").classList.remove("hidden");
+
+ renderTool();$("detail").scrollIntoView({behavior:"smooth",block:"start"})
 
 }
+
+function getNotes(){
+
+ if(notes[currentTopic])return notes[currentTopic];
+
+ return [[currentTopic,"This topic is part of your "+currentSubject+" course. Start by identifying the key concepts, learning the important terminology and understanding how the ideas connect."],["Key knowledge","Create a short summary of the main ideas. Use examples, diagrams or equations where they help explain the topic."],["Exam practice","Practise applying your knowledge to an exam-style question. Explain your reasoning clearly and use relevant subject terminology."]];
+
+}
+
+function getCards(){
+
+ return flashcards[currentTopic]||[["What is one key idea in "+currentTopic+"?","Identify and explain one important concept from this topic."],["How can you apply this knowledge?","Use a relevant example or apply the idea to an exam-style question."],["What should a strong answer include?","Accurate knowledge, clear explanation and relevant subject terminology."]];
+
+}
+
+function getQuiz(){
+
+ return quizBank[currentTopic]||[
+
+ ["Which is the best first step when revising a topic?","Identify the key concepts",["Ignore the specification","Identify the key concepts","Only memorise the title"],"Start by identifying the key concepts you need to understand."],
+
+ ["What makes a strong exam answer?","Knowledge and clear explanation",["Guessing","Knowledge and clear explanation","Writing without structure"],"Strong answers use accurate knowledge and explain it clearly."],
+
+ ["What is a useful way to check understanding?","Answer practice questions",["Avoid testing yourself","Answer practice questions","Only reread headings"],"Practice questions help you check whether you can apply what you know."]
+
+ ];
+
+}
+
+function renderTool(){
+
+ const d=$("detail");
+
+ let html=`<div class="tag">${currentSubject.toUpperCase()} · ${currentTopic.toUpperCase()}</div><h2>${currentTopic}</h2>
+
+ <div class="tabs">
+
+ <button class="${activeTool==="notes"?"active":""}" onclick="setTool('notes')">📘 Notes</button>
+
+ <button class="${activeTool==="flashcards"?"active":""}" onclick="setTool('flashcards')">🃏 Flashcards</button>
+
+ <button class="${activeTool==="quiz"?"active":""}" onclick="setTool('quiz')">📝 Quiz</button>
+
+ </div>`;
+
+ if(activeTool==="notes"){
+
+ html+=`<p class="muted">Read through the key points and make sure you understand each one.</p>`;
+
+ getNotes().forEach(n=>html+=`<div class="note"><h3>${n[0]}</h3><p>${n[1]}</p></div>`);
+
+ html+=`<button class="green" onclick="markComplete()">✓ Mark topic complete</button> <span class="muted" id="completeMessage"></span>`;
+
+ }
+
+ if(activeTool==="flashcards"){
+
+ const cards=getCards();const c=cards[flashIndex%cards.length];
+
+ html+=`<p class="muted">Card ${flashIndex+1} of ${cards.length}. Think of the answer before revealing it.</p>
+
+ <div class="flashcard"><span class="pill">${showAnswer?"ANSWER":"QUESTION"}</span><h2>${showAnswer?c[1]:c[0]}</h2><p>${showAnswer?"Try to explain it in your own words.":"Can you remember the answer?"}</p></div>
+
+ <button onclick="revealCard()">${showAnswer?"Hide answer":"Reveal answer"}</button>
+
+ <button class="secondary" onclick="nextCard()">Next card →</button>`;
+
+ }
+
+ if(activeTool==="quiz")html+=quizHTML();
+
+ d.innerHTML=html;
+
+}
+
+function setTool(tool){activeTool=tool;flashIndex=0;showAnswer=false;quizIndex=0;quizScore=0;quizAnswered=false;renderTool()}
+
+function markComplete(){
+
+ const key=currentSubject+"|"+currentTopic;
+
+ if(!completed.includes(key)){completed.push(key);saveProgress()}
+
+ $("completeMessage").textContent="Saved to your progress!";
+
+}
+
+function revealCard(){showAnswer=!showAnswer;renderTool()}
+
+function nextCard(){flashIndex=(flashIndex+1)%getCards().length;showAnswer=false;renderTool()}
+
+function quizHTML(){
+
+ const qs=getQuiz();
+
+ if(quizIndex>=qs.length){
+
+ const key=currentSubject+"|"+currentTopic;
+
+ quizResults[key]={score:quizScore,total:qs.length};
+
+ saveProgress();
+
+ return `<div class="panel"><h2>Quiz complete!</h2><div class="stat">${quizScore}/${qs.length}</div><p>${quizScore===qs.length?"Excellent work! Perfect score.":quizScore>=2?"Good effort. Review anything you missed.":"Keep practising — you'll improve with revision."}</p><button onclick="setTool('quiz')">Try again</button> <button class="secondary" onclick="setTool('notes')">Review notes</button></div>`;
+
+ }
+
+ const q=qs[quizIndex];
+
+ let h=`<p class="muted">Question ${quizIndex+1} of ${qs.length} · Score: ${quizScore}</p><h3>${q[0]}</h3>`;
+
+ q[2].forEach(option=>h+=`<button class="quiz-option" ${quizAnswered?"disabled":""} onclick="answerQuiz(this,${JSON.stringify(option).replace(/"/g,'&quot;')})">${option}</button>`);
+
+ if(quizAnswered)h+=`<div class="feedback">${q[3]}</div><button onclick="nextQuestion()">Next question →</button>`;
+
+ return h;
+
+}
+
+function answerQuiz(btn,choice){
+
+ if(quizAnswered)return;quizAnswered=true;
+
+ const q=getQuiz()[quizIndex];
+
+ document.querySelectorAll(".quiz-option").forEach(b=>{
+
+ b.disabled=true;
+
+ if(b.textContent===q[1])b.classList.add("correct");
+
+ });
+
+ if(choice===q[1])quizScore++;else btn.classList.add("wrong");
+
+ renderTool()
+
+}
+
+function nextQuestion(){quizIndex++;quizAnswered=false;renderTool()}
+
+function goHome(){
+
+ $("dashboard").classList.add("hidden");$("topicPage").classList.add("hidden");$("home").classList.remove("hidden");updateProgress();window.scrollTo(0,0)
+
+}
+
+function goDashboard(){
+
+ $("topicPage").classList.add("hidden");$("dashboard").classList.remove("hidden");window.scrollTo(0,0)
+
+}
+
+updateProgress();
 
 </script>
 
