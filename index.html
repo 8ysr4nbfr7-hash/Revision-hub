@@ -114,6 +114,18 @@ input::placeholder{color:var(--muted)}
 
 .stat{font-size:27px;font-weight:bold;color:var(--cyan)}
 
+.board-picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0;padding:18px;background:var(--panel);border:1px solid #302947;border-radius:14px}
+
+.board-picker label{font-weight:bold}
+
+.board-help{flex-basis:100%;margin:0;color:var(--muted);font-size:13px}
+
+.subject,.topic{transition:transform .18s,border-color .18s}
+
+button:focus-visible,input:focus-visible,select:focus-visible,.level:focus-visible,.subject:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
 footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid #28233c;font-size:13px}
 
 @media(max-width:600px){header{padding:15px 5%}nav{display:none}main{padding:22px 15px}.level,.subject,.topic,.tool{padding:18px}}
@@ -150,9 +162,11 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid #2
 
  <p class="muted">Select the qualification you're studying.</p>
 
+ <div class="board-picker"><label for="homeBoard">Exam board</label><select id="homeBoard" onchange="changeBoard(this.value)"><option>AQA</option><option>Pearson Edexcel</option><option>OCR</option></select><p class="board-help">Your choice is saved on this device and keeps your progress separate by board.</p></div>
+
  <div class="levels">
 
-  <div class="level" onclick="chooseLevel('GCSE')">
+  <div class="level" role="button" tabindex="0" onclick="chooseLevel('GCSE')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();chooseLevel('GCSE')}">
 
    <div class="emoji">📚</div><h2>GCSE</h2>
 
@@ -162,7 +176,7 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid #2
 
   </div>
 
-  <div class="level" onclick="chooseLevel('A-Level')">
+  <div class="level" role="button" tabindex="0" onclick="chooseLevel('A-Level')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();chooseLevel('A-Level')}">
 
    <div class="emoji">🎓</div><h2>A-Level</h2>
 
@@ -204,6 +218,8 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid #2
 
  <input class="search" id="subjectSearch" placeholder="Search subjects..." oninput="filterSubjects()">
 
+ <div class="board-picker"><label for="boardSelect">Exam board</label><select id="boardSelect" onchange="changeBoard(this.value)"><option>AQA</option><option>Pearson Edexcel</option><option>OCR</option></select><p class="board-help" id="boardHelp">Core revision content · choose your course board to organise your study progress.</p></div>
+
  <div class="subjects" id="subjectList"></div>
 
 </section>
@@ -238,7 +254,7 @@ const subjects={
 
 "GCSE":[
 
-["➗","Mathematics","Number, algebra, geometry and statistics"],
+ ["➗","Maths","Number, algebra, geometry and statistics"],
 
 ["📖","English Language","Reading, writing and language analysis"],
 
@@ -274,30 +290,27 @@ const subjects={
 
 };
 
-const topicData={
-
-"Mathematics":["Number","Algebra","Geometry","Statistics","Probability","Calculus","Trigonometry"],
-
-"English Language":["Reading skills","Writing skills","Language analysis","Structure","Creative writing"],
-
-"English Literature":["Poetry","Shakespeare","Modern texts","Essay writing","Literary techniques"],
-
-"Biology":["Cell biology","Organisation","Infection and response","Bioenergetics","Ecology","Genetics","Evolution"],
-
-"Chemistry":["Atomic structure","Bonding","Quantitative chemistry","Chemical changes","Organic chemistry","Rates of reaction"],
-
-"Physics":["Energy","Electricity","Particle model","Atomic structure","Forces","Waves","Magnetism"],
-
-"Geography":["Natural hazards","Living world","Urban issues","Changing economic world","Resource management","Globalisation"],
-
-"History":["Medicine through time","Elizabethan England","Conflict and tension","Germany","Historical interpretations"],
-
-"Economics":["Introduction to economics","Supply and demand","Market failure","Macroeconomic objectives","Aggregate demand and supply","Globalisation","Unemployment","Inflation"],
-
-"Psychology":["Social influence","Memory","Attachment","Psychopathology","Approaches","Research methods","Relationships"],
-
-"Sociology":["Education","Families and households","Research methods","Crime and deviance","Theory and methods"]
-
+const levelTopicData={
+ "GCSE":{
+  "Maths":["Number","Algebra","Ratio and proportion","Geometry","Statistics","Probability"],
+  "English Language":["Reading skills","Language analysis","Structure","Creative writing","Transactional writing"],
+  "English Literature":["Poetry","Shakespeare","Modern text","Unseen poetry","Essay writing"],
+  "Biology":["Cell biology","Organisation","Infection and response","Bioenergetics","Homeostasis","Inheritance","Ecology"],
+  "Chemistry":["Atomic structure","Bonding","Quantitative chemistry","Chemical changes","Energy changes","Rates of reaction","Organic chemistry"],
+  "Physics":["Energy","Electricity","Particle model","Atomic structure","Forces","Waves","Magnetism and electromagnetism"],
+  "Geography":["Natural hazards","Living world","Physical landscapes","Urban issues","Changing economic world","Resource management"],
+  "History":["Medicine through time","Elizabethan England","Conflict and tension","Germany","Historical interpretations"]
+ },
+ "A-Level":{
+  "Mathematics":["Proof","Algebra and functions","Coordinate geometry","Sequences and series","Trigonometry","Exponentials and logarithms","Differentiation","Integration","Vectors","Statistical sampling","Probability","Statistical distributions","Kinematics","Forces and Newton's laws"],
+  "Economics":["Introduction to economics","Supply and demand","Elasticity","Market failure","Macroeconomic objectives","Aggregate demand and supply","Unemployment","Inflation","Economic growth","International trade and globalisation"],
+  "Psychology":["Social influence","Memory","Attachment","Psychopathology","Approaches","Research methods","Biopsychology","Relationships"],
+  "Biology":["Biological molecules","Cells","Membranes and transport","DNA and protein synthesis","Genetic diversity","Gene expression","Energy transfers","Populations and ecosystems","Homeostasis","Inheritance"],
+  "Chemistry":["Atomic structure","Amount of substance","Bonding","Energetics","Kinetics","Chemical equilibria","Redox reactions","Organic chemistry","Analysis","Acids and buffers"],
+  "Sociology":["Education","Families and households","Research methods","Crime and deviance","Theory and methods","Social stratification","Beliefs in society"],
+  "Geography":["Water and carbon cycles","Coastal systems","Hazards","Global systems and global governance","Changing places","Contemporary urban environments","Population and the environment","Resource security"],
+  "History":["Historical interpretation","Political change","Conflict and diplomacy","Social and economic change","Source analysis","Historical investigation"]
+ }
 };
 
 const notes={
@@ -412,6 +425,9 @@ const quizBank={
 
 let currentLevel="",currentSubject="",currentTopic="",activeTool="",flashIndex=0,showAnswer=false,quizIndex=0,quizScore=0,quizAnswered=false;
 
+const boards=["AQA","Pearson Edexcel","OCR"];
+let currentBoard=localStorage.getItem("revisemateBoard")||"AQA";
+
 let completed=JSON.parse(localStorage.getItem("revisemateCompleted")||"[]");
 
 let quizResults=JSON.parse(localStorage.getItem("revisemateQuizResults")||"{}");
@@ -420,27 +436,65 @@ const $=id=>document.getElementById(id);
 
 function saveProgress(){localStorage.setItem("revisemateCompleted",JSON.stringify(completed));localStorage.setItem("revisemateQuizResults",JSON.stringify(quizResults));updateProgress()}
 
+function topicKey(subject,topic){return [currentLevel,currentBoard,subject,topic].join("|")}
+
+function isTopicComplete(subject,topic){return completed.includes(topicKey(subject,topic))||completed.includes(subject+"|"+topic)}
+
+function changeBoard(board){
+ if(!boards.includes(board))return;
+ currentBoard=board;localStorage.setItem("revisemateBoard",board);
+ if($("homeBoard"))$("homeBoard").value=board;
+ if($("boardSelect"))$("boardSelect").value=board;
+ if($("boardHelp"))$("boardHelp").textContent=board+" selected · progress is saved separately for each level, board, subject and topic.";
+ if(currentSubject&&currentTopic){renderTool()}
+ updateProgress();
+}
+
 function updateProgress(){
 
- const total=Object.values(topicData).reduce((n,a)=>n+a.length,0);
+ const catalogue=currentLevel?{[currentLevel]:levelTopicData[currentLevel]}:levelTopicData;
+ let total=0,done=0;
+ Object.entries(catalogue).forEach(([level,levelSubjects])=>{
+  Object.entries(levelSubjects).forEach(([subject,topics])=>topics.forEach(topic=>{
+   total++;if(currentLevel?completed.includes([level,currentBoard,subject,topic].join("|"))||(!currentLevel&&isTopicComplete(subject,topic)):completed.includes([level,currentBoard,subject,topic].join("|")))done++;
+  }));
+ });
 
- const percent=Math.round(completed.length/total*100);
+ const percent=total?Math.round(done/total*100):0;
 
  $("homeProgress").textContent=percent+"%";
 
  $("homeBar").style.width=percent+"%";
 
- $("homeStats").textContent=completed.length+" topics completed · "+Object.keys(quizResults).length+" quizzes attempted";
+ $("homeStats").textContent=done+" of "+total+" topics completed · "+Object.keys(quizResults).length+" quizzes attempted · "+(currentLevel||"all levels")+" · "+currentBoard;
 
+}
+
+function migrateLegacyProgress(){
+ if(localStorage.getItem("revisemateProgressMigrated"))return;
+ const migrateKey=key=>{
+  const parts=key.split("|");
+  if(parts.length!==2)return key;
+  const subject=currentLevel==="GCSE"&&parts[0]==="Mathematics"?"Maths":parts[0];
+  return [currentLevel,currentBoard,subject,parts[1]].join("|");
+ };
+ completed=[...new Set(completed.map(migrateKey))];
+ quizResults=Object.fromEntries(Object.entries(quizResults).map(([key,value])=>[migrateKey(key),value]));
+ localStorage.setItem("revisemateProgressMigrated","true");
+ saveProgress();
 }
 
 function chooseLevel(level){
 
  currentLevel=level;
 
+ migrateLegacyProgress();
+
  $("home").classList.add("hidden");$("topicPage").classList.add("hidden");$("dashboard").classList.remove("hidden");
 
  $("levelLabel").textContent=level.toUpperCase();$("dashboardTitle").textContent=level+" subjects";
+
+ $("boardSelect").value=currentBoard;changeBoard(currentBoard);
 
  $("subjectSearch").value="";renderSubjects(subjects[level]);window.scrollTo(0,0)
 
@@ -456,7 +510,7 @@ function renderSubjects(items){
 
  card.innerHTML=`<div class="symbol">${item[0]}</div><h3>${item[1]}</h3><p>${item[2]}</p>`;
 
- card.onclick=()=>openSubject(item[1]);$("subjectList").appendChild(card)
+ card.setAttribute("role","button");card.tabIndex=0;card.setAttribute("aria-label","Open "+item[1]);card.onclick=()=>openSubject(item[1]);card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openSubject(item[1])}};$("subjectList").appendChild(card)
 
  })
 
@@ -480,15 +534,13 @@ function openSubject(subject){
 
  $("detail").classList.add("hidden");$("detail").innerHTML="";
 
- const topics=topicData[subject]||["Introduction","Core concepts","Exam practice"];
+ const topics=levelTopicData[currentLevel]?.[subject]||[];
 
  $("topicList").innerHTML="";
 
  topics.forEach((topic,i)=>{
 
- const key=subject+"|"+topic;
-
- const done=completed.includes(key);
+ const done=isTopicComplete(subject,topic);
 
  const card=document.createElement("div");card.className="topic";
 
@@ -518,26 +570,22 @@ function getNotes(){
 
  if(notes[currentTopic])return notes[currentTopic];
 
- return [[currentTopic,"This topic is part of your "+currentSubject+" course. Start by identifying the key concepts, learning the important terminology and understanding how the ideas connect."],["Key knowledge","Create a short summary of the main ideas. Use examples, diagrams or equations where they help explain the topic."],["Exam practice","Practise applying your knowledge to an exam-style question. Explain your reasoning clearly and use relevant subject terminology."]];
+ return [[currentTopic,"AQA, Pearson Edexcel and OCR organise this topic differently. Use the key ideas below as a revision checklist and compare them with the specification for your course."],["Build your explanation","Define the key terms, explain how the process or idea works, and connect each step using accurate subject vocabulary."],["Apply and review","Practise an exam-style question on this topic. Check that your answer uses evidence, examples, calculations or evaluation where the question requires them."]];
 
 }
 
 function getCards(){
 
- return flashcards[currentTopic]||[["What is one key idea in "+currentTopic+"?","Identify and explain one important concept from this topic."],["How can you apply this knowledge?","Use a relevant example or apply the idea to an exam-style question."],["What should a strong answer include?","Accurate knowledge, clear explanation and relevant subject terminology."]];
+ return flashcards[currentTopic]||[["What is a key term in "+currentTopic+"?","Define a key term from your class notes, then check it against your course specification."],["How does "+currentTopic+" work?","Explain the main process or argument in a logical order, using subject vocabulary."],["How could you apply "+currentTopic+"?","Use a relevant example, piece of evidence, calculation or exam question from your course."]];
 
 }
 
 function getQuiz(){
 
  return quizBank[currentTopic]||[
-
- ["Which is the best first step when revising a topic?","Identify the key concepts",["Ignore the specification","Identify the key concepts","Only memorise the title"],"Start by identifying the key concepts you need to understand."],
-
- ["What makes a strong exam answer?","Knowledge and clear explanation",["Guessing","Knowledge and clear explanation","Writing without structure"],"Strong answers use accurate knowledge and explain it clearly."],
-
- ["What is a useful way to check understanding?","Answer practice questions",["Avoid testing yourself","Answer practice questions","Only reread headings"],"Practice questions help you check whether you can apply what you know."]
-
+ ["Which source should you use to check the required detail for "+currentTopic+"?","Your exam-board specification",["A random revision list","Your exam-board specification","A different qualification's notes"],"Specifications vary by board and course. Check the one selected for your qualification."],
+ ["What helps you explain "+currentTopic+" clearly?","Use accurate terms and explain the links between ideas",["List unrelated facts","Use accurate terms and explain the links between ideas","Leave out the evidence"],"Strong answers use accurate subject vocabulary and connect it to the question."],
+ ["What is a useful final check after revising "+currentTopic+"?","Try an exam-style question and review the mark scheme",["Reread only the title","Try an exam-style question and review the mark scheme","Skip the topic"],"Retrieval practice and feedback help you find what to review next."]
  ];
 
 }
@@ -546,7 +594,7 @@ function renderTool(){
 
  const d=$("detail");
 
- let html=`<div class="tag">${currentSubject.toUpperCase()} · ${currentTopic.toUpperCase()}</div><h2>${currentTopic}</h2>
+ let html=`<div class="tag">${currentLevel.toUpperCase()} · ${currentBoard.toUpperCase()} · ${currentSubject.toUpperCase()}</div><h2>${currentTopic}</h2><p class="muted">Use your selected board's specification to confirm required detail. ReviseMate keeps your progress organised by course and board.</p>
 
  <div class="tabs">
 
@@ -592,7 +640,7 @@ function setTool(tool){activeTool=tool;flashIndex=0;showAnswer=false;quizIndex=0
 
 function markComplete(){
 
- const key=currentSubject+"|"+currentTopic;
+ const key=topicKey(currentSubject,currentTopic);
 
  if(!completed.includes(key)){completed.push(key);saveProgress()}
 
@@ -610,7 +658,7 @@ function quizHTML(){
 
  if(quizIndex>=qs.length){
 
- const key=currentSubject+"|"+currentTopic;
+ const key=topicKey(currentSubject,currentTopic);
 
  quizResults[key]={score:quizScore,total:qs.length};
 
@@ -624,7 +672,7 @@ function quizHTML(){
 
  let h=`<p class="muted">Question ${quizIndex+1} of ${qs.length} · Score: ${quizScore}</p><h3>${q[0]}</h3>`;
 
- q[2].forEach(option=>h+=`<button class="quiz-option" ${quizAnswered?"disabled":""} onclick="answerQuiz(this,${JSON.stringify(option).replace(/"/g,'&quot;')})">${option}</button>`);
+ q[2].forEach((option,index)=>h+=`<button class="quiz-option" ${quizAnswered?"disabled":""} onclick="answerQuiz(this,${index})">${option}</button>`);
 
  if(quizAnswered)h+=`<div class="feedback">${q[3]}</div><button onclick="nextQuestion()">Next question →</button>`;
 
@@ -632,7 +680,7 @@ function quizHTML(){
 
 }
 
-function answerQuiz(btn,choice){
+function answerQuiz(btn,optionIndex){
 
  if(quizAnswered)return;quizAnswered=true;
 
@@ -646,7 +694,7 @@ function answerQuiz(btn,choice){
 
  });
 
- if(choice===q[1])quizScore++;else btn.classList.add("wrong");
+ if(q[2][optionIndex]===q[1])quizScore++;else btn.classList.add("wrong");
 
  renderTool()
 
@@ -667,6 +715,12 @@ function goDashboard(){
 }
 
 updateProgress();
+
+$("homeBoard").value=currentBoard;
+
+$("boardSelect").value=currentBoard;
+
+changeBoard(currentBoard);
 
 </script>
 
