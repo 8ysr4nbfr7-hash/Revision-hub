@@ -423,6 +423,16 @@ const quizBank={
 
 };
 
+// Course-specific entries take priority over the shared topic library. The key
+// includes level, board and subject so similarly named topics cannot collide.
+const courseContent={
+ "A-Level|AQA|Biology|Cells":{
+  notes:[["Cell theory","Cells are the basic structural and functional units of living organisms. A-Level study compares prokaryotic and eukaryotic cells and the evidence used to understand cell structure."],["Prokaryotic and eukaryotic cells","Prokaryotic cells lack a nucleus and have smaller, circular DNA in the cytoplasm; eukaryotic cells contain linear DNA enclosed in a nucleus and membrane-bound organelles."],["Cell fractionation","Differential centrifugation separates cell components by size and density. Tissue is homogenised in a cold, isotonic, buffered solution before filtering and centrifuging the sample at increasing speeds."]],
+  cards:[["How does prokaryotic DNA differ from eukaryotic DNA?","Prokaryotic DNA is usually circular and free in the cytoplasm; eukaryotic DNA is linear and enclosed in a nucleus."],["Why use a cold, isotonic, buffered solution during homogenisation?","Cold slows enzyme activity, isotonic conditions reduce osmotic damage, and a buffer keeps pH stable."],["What is the purpose of differential centrifugation?","To separate cell components according to their size and density by spinning at progressively higher speeds."]],
+  quiz:[["Where is prokaryotic DNA found?","In the cytoplasm",["Inside a nucleus","In the cytoplasm","Inside a mitochondrion"],"Prokaryotes do not have a nucleus; their DNA is found in the cytoplasm."],["Why is an isotonic solution used in cell fractionation?","To reduce osmotic damage",["To digest DNA","To reduce osmotic damage","To make the sample alkaline"],"An isotonic solution helps prevent organelles gaining or losing water by osmosis."],["What is separated by differential centrifugation?","Cell components",["Different species","Cell components","Only dissolved sugars"],"Different components form pellets at different centrifugation speeds."]]
+ }
+};
+
 let currentLevel="",currentSubject="",currentTopic="",activeTool="",flashIndex=0,showAnswer=false,quizIndex=0,quizScore=0,quizAnswered=false;
 
 const boards=["AQA","Pearson Edexcel","OCR"];
@@ -568,6 +578,9 @@ function showTopic(topic){
 
 function getNotes(){
 
+ const specific=courseContent[topicKey(currentSubject,currentTopic)];
+ if(specific?.notes)return specific.notes;
+
  if(notes[currentTopic])return notes[currentTopic];
 
  return [[currentTopic,"AQA, Pearson Edexcel and OCR organise this topic differently. Use the key ideas below as a revision checklist and compare them with the specification for your course."],["Build your explanation","Define the key terms, explain how the process or idea works, and connect each step using accurate subject vocabulary."],["Apply and review","Practise an exam-style question on this topic. Check that your answer uses evidence, examples, calculations or evaluation where the question requires them."]];
@@ -576,11 +589,17 @@ function getNotes(){
 
 function getCards(){
 
+ const specific=courseContent[topicKey(currentSubject,currentTopic)];
+ if(specific?.cards)return specific.cards;
+
  return flashcards[currentTopic]||[["What is a key term in "+currentTopic+"?","Define a key term from your class notes, then check it against your course specification."],["How does "+currentTopic+" work?","Explain the main process or argument in a logical order, using subject vocabulary."],["How could you apply "+currentTopic+"?","Use a relevant example, piece of evidence, calculation or exam question from your course."]];
 
 }
 
 function getQuiz(){
+
+ const specific=courseContent[topicKey(currentSubject,currentTopic)];
+ if(specific?.quiz)return specific.quiz;
 
  return quizBank[currentTopic]||[
  ["Which source should you use to check the required detail for "+currentTopic+"?","Your exam-board specification",["A random revision list","Your exam-board specification","A different qualification's notes"],"Specifications vary by board and course. Check the one selected for your qualification."],
