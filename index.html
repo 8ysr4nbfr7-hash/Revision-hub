@@ -128,6 +128,8 @@ input::placeholder{color:var(--muted)}
 
 .board-help{flex-basis:100%;margin:0;color:var(--muted);font-size:13px}
 
+.spec-link{color:var(--cyan);font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+
 .subject,.topic{transition:transform .18s,border-color .18s}
 
 button:focus-visible,input:focus-visible,select:focus-visible,.level:focus-visible,.subject:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
@@ -226,7 +228,7 @@ footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid #2
 
  <input class="search" id="subjectSearch" placeholder="Search subjects..." oninput="filterSubjects()">
 
- <div class="board-picker"><label for="boardSelect">Exam board</label><select id="boardSelect" onchange="changeBoard(this.value)"><option>AQA</option><option>Pearson Edexcel</option><option>OCR</option></select><p class="board-help" id="boardHelp">Core revision content · choose your course board to organise your study progress.</p></div>
+ <div class="board-picker"><label for="boardSelect">Exam board</label><select id="boardSelect" onchange="changeBoard(this.value)"><option>AQA</option><option>Pearson Edexcel</option><option>OCR</option></select><p class="board-help" id="boardHelp">Choose your board to view its available specification-mapped notes; some other subjects still use shared foundations.</p></div>
 
  <div class="subjects" id="subjectList"></div>
 
@@ -469,6 +471,31 @@ const coreCourseContent={
   cards:[["What does amylase digest?","Starch into sugars."],["Why can high temperature stop an enzyme working?","It can change the enzyme's shape, including its active site, so the substrate no longer fits."],["Which vessels allow exchange with tissues?","Capillaries, because their thin walls allow substances to diffuse between blood and cells."]],
   quiz:[["Which enzyme breaks down proteins?","Protease",["Amylase","Protease","Lipase"],"Proteases digest proteins into amino acids."],["What happens when an enzyme is denatured?","Its active site changes shape",["It becomes a different substrate","Its active site changes shape","It is converted into starch"],"Denaturation changes the active site so the substrate no longer binds as before."],["Which vessels carry blood away from the heart?","Arteries",["Veins","Arteries","Capillaries only"],"Arteries carry blood away from the heart; veins return it."]]
  },
+ "GCSE|Biology|Infection and response":{
+  notes:[["Pathogens and transmission","Pathogens are microorganisms that cause disease. Bacteria can reproduce rapidly and may release toxins; viruses reproduce inside host cells and can damage them. Fungi and protists can also be pathogens. Transmission can occur through air, water, direct contact or other organisms, so prevention depends on the route."],["Body defences and immunity","The body uses barriers such as skin, mucus and stomach acid. White blood cells can engulf pathogens, produce antibodies that bind to specific antigens, and produce antitoxins that neutralise toxins. Vaccination exposes the immune system to an antigen so memory cells can support a faster response later."],["Medicines and resistance","Antibiotics treat bacterial infections, not viruses. Bacteria with resistance can survive antibiotic treatment and reproduce, so resistant strains may become more common. New medicines are tested for safety and effectiveness in stages; a small dose-escalation study is not the same as a large trial that compares outcomes."]],
+  cards:[["Why do antibiotics not treat a viral infection?","Viruses reproduce inside host cells and do not have the bacterial structures targeted by antibiotics."],["What do memory cells do after vaccination?","They help the immune system respond more quickly if the same antigen enters the body again."],["How can antibiotic resistance become more common?","Resistant bacteria survive treatment and reproduce, passing on resistance genes."]],
+  quiz:[["Which white blood cell product can bind to a specific antigen?","An antibody",["An antibody","A red blood cell","A platelet"],"Antibodies bind to complementary antigens; they are part of the specific immune response."],["Why are antibiotics ineffective against viruses?","Viruses reproduce inside host cells and lack the bacterial targets antibiotics act on",["Viruses are always harmless","Viruses reproduce inside host cells and lack the bacterial targets antibiotics act on","Antibiotics only work at low temperatures"],"Antibiotics act on bacterial processes or structures, not viral replication inside host cells."],["What is the main risk of unnecessary antibiotic use?","It can select for resistant bacteria",["It makes every virus resistant","It can select for resistant bacteria","It removes all harmless bacteria permanently"],"Antibiotic use can favour resistant bacteria that survive and reproduce."]]
+ },
+ "GCSE|Biology|Bioenergetics":{
+  notes:[["Photosynthesis","Photosynthesis transfers light energy into chemical energy stored in glucose. The word equation is carbon dioxide + water -> glucose + oxygen. Light intensity, carbon dioxide concentration and temperature can limit the rate; changing one factor may have little effect if another is limiting."],["What plants do with glucose","Plants can store glucose as starch, use it in respiration, make cellulose for cell walls, or combine it with nitrate ions to make amino acids and proteins. Glucose can also be converted into lipids. Link the product to the plant's need rather than saying all glucose is immediately used for energy."],["Respiration","Aerobic respiration uses oxygen to release energy from glucose: glucose + oxygen -> carbon dioxide + water. When oxygen supply is limited, muscle cells can respire anaerobically and produce lactic acid, transferring less energy. Yeast fermentation produces ethanol and carbon dioxide."]],
+  cards:[["Write the word equation for photosynthesis.","Carbon dioxide + water -> glucose + oxygen, using light energy and chlorophyll."],["Name three factors that can limit photosynthesis.","Light intensity, carbon dioxide concentration and temperature."],["What are the products of anaerobic respiration in yeast?","Ethanol and carbon dioxide."]],
+  quiz:[["Which equation describes photosynthesis?","Carbon dioxide + water -> glucose + oxygen",["Glucose + oxygen -> carbon dioxide + water","Carbon dioxide + water -> glucose + oxygen","Protein + water -> amino acids"],"Photosynthesis uses carbon dioxide and water to produce glucose and oxygen."],["A lamp is moved closer to a plant, but the photosynthesis rate stops increasing. What could explain this?","Another factor has become limiting",["Light is never used in photosynthesis","Another factor has become limiting","The plant has stopped needing carbon dioxide"],"Once light is no longer the limiting factor, carbon dioxide concentration or temperature may limit the rate."],["Which product is made by anaerobic respiration in yeast?","Ethanol",["Lactic acid","Ethanol","Oxygen"],"Yeast fermentation converts glucose into ethanol and carbon dioxide."]]
+ },
+ "GCSE|Biology|Homeostasis":{
+  notes:[["Negative feedback","Homeostasis keeps internal conditions within a suitable range. Receptors detect a change, a coordination centre compares it with a normal level, and effectors act to reverse the change. Negative feedback reduces the original change; it does not keep every measurement perfectly constant."],["Temperature control","The brain monitors blood temperature and coordinates effectors. Sweating increases heat loss as water evaporates; skin blood vessels can widen to bring more blood near the surface. In cold conditions, blood vessels narrow and muscles may shiver to increase heat production."],["Blood glucose control","The pancreas monitors blood glucose. If it rises, insulin causes body cells to take up glucose and the liver to store some as glycogen. If it falls, glucagon signals the liver to break glycogen down into glucose. Insulin and glucagon therefore have opposing effects."]],
+  cards:[["What is the role of a receptor in negative feedback?","It detects a change in an internal condition."],["How does sweating cool the body?","Evaporation of sweat transfers thermal energy from the skin to the surroundings."],["Which hormone lowers blood glucose concentration?","Insulin."]],
+  quiz:[["What is negative feedback?","A response that reverses a change from the normal level",["A response that increases every change","A response that reverses a change from the normal level","A process that stops all hormones"],"Negative feedback counteracts the change and helps restore conditions toward a normal range."],["What happens when blood glucose is too high?","The pancreas releases insulin",["The pancreas releases glucagon","The pancreas releases insulin","The liver stops storing glucose"],"Insulin supports glucose uptake and storage as glycogen, lowering blood glucose."],["Which response helps lose heat from the skin?","Sweating",["Shivering","Sweating","Narrowing skin blood vessels"],"Sweat evaporates from the skin and transfers thermal energy to the surroundings."]]
+ },
+ "GCSE|Biology|Inheritance":{
+  notes:[["DNA, genes and alleles","DNA is arranged into chromosomes. A gene is a section of DNA that can influence a characteristic by coding for a protein. Different versions of a gene are alleles. An organism's genotype is its alleles; its phenotype is the observable characteristic influenced by genotype and, often, environment."],["Inheritance probabilities","For a simple monohybrid cross, list the alleles each parent can pass on and combine them in a Punnett square. A probability describes the chance for each offspring; it does not guarantee the outcome of a small family. Use the symbols and dominance relationships given in the question."],["Variation and natural selection","Individuals in a population vary. If an inherited characteristic improves survival and reproduction in a particular environment, carriers may leave more offspring. Over generations, the allele can become more common. Mutations create new genetic variants, but whether they are useful depends on the environment."]],
+  cards:[["What is the difference between genotype and phenotype?","Genotype is the alleles an organism has; phenotype is its observable characteristic."],["What does a Punnett square predict?","Possible offspring genotypes and their probabilities for the stated parental alleles."],["Why can a beneficial allele become more common?","Its carriers may survive and reproduce more, passing the allele to more offspring."]],
+  quiz:[["What is an allele?","A version of a gene",["A version of a gene","A type of cell membrane","A whole chromosome pair"],"Alleles are alternative versions of a gene."],["Two parents each pass one allele to an offspring. What does a Punnett square show?","Possible genotypes and their probabilities",["The guaranteed genotype of every child","Possible genotypes and their probabilities","The environment the child will live in"],"A Punnett square lists combinations of parental alleles and the probability of each combination."],["Which process can make an advantageous inherited allele more common over generations?","Natural selection",["Natural selection","Digestion","Diffusion"],"If carriers reproduce more successfully in that environment, the allele may increase in frequency."]]
+ },
+ "GCSE|Biology|Ecology":{
+  notes:[["Ecosystems and feeding relationships","An ecosystem includes organisms and their physical environment. Producers make biomass, usually through photosynthesis; consumers obtain energy by feeding. Food chains show one pathway, while food webs show linked pathways. Arrows point from the food to the organism that eats it, showing the direction of biomass transfer."],["Energy and material cycles","At each trophic level, not all biomass is transferred: organisms use material in respiration, lose waste, or are not eaten. Decomposers break down dead material and release mineral ions. Carbon cycles between organisms and the environment through photosynthesis, feeding, respiration, decomposition and combustion."],["Sampling populations","A quadrat estimates the abundance of organisms in a small area; place samples randomly to reduce selection bias. A transect records change along a line or belt across an environmental gradient. Repeat samples, use consistent methods and compare means. A sample supports an estimate, not an exact count of every organism."]],
+  cards:[["In a food-chain arrow, which way does the arrow point?","From the organism being eaten to the consumer that eats it."],["What do decomposers do in an ecosystem?","They break down dead material and return mineral ions to the environment."],["Why use random quadrat positions?","To reduce selection bias and make the sample more representative of the area."]],
+  quiz:[["What does a food-chain arrow represent?","The direction of biomass transfer",["The direction of biomass transfer","The direction an animal walks","The number of organisms"],"The arrow points from food to consumer, showing transfer of biomass."],["What is a benefit of repeating quadrat samples?","It makes an estimate less dependent on one unusual sample",["It removes all sampling error","It makes an estimate less dependent on one unusual sample","It guarantees every organism is counted"],"Repeated samples allow a more reliable mean and reduce the influence of a single unusual location."],["Which process transfers carbon from the atmosphere into plant biomass?","Photosynthesis",["Combustion","Photosynthesis","Respiration"],"Plants take in carbon dioxide during photosynthesis and build carbon compounds in biomass."]]
+ },
  "GCSE|Chemistry|Bonding":{
   notes:[["Ionic bonding","Ionic bonding is the strong electrostatic attraction between oppositely charged ions. Ions form when electrons are transferred, usually from a metal to a non-metal."],["Covalent bonding","Covalent bonds form when atoms share pairs of electrons. Simple molecular substances often have low melting points because forces between molecules are weak."],["Metallic bonding","Metals consist of positive ions attracted to delocalised electrons. These mobile electrons help metals conduct electricity and transfer thermal energy."]],
   cards:[["What holds an ionic lattice together?","Electrostatic attraction between oppositely charged ions."],["What is shared in a covalent bond?","A pair of electrons between atoms."],["Why do metals conduct electricity?","They contain delocalised electrons that can move through the structure."]],
@@ -536,13 +563,55 @@ const coreCourseContent={
  }
 };
 
+const gcseBiologyBoardMap={
+ "AQA":{
+  code:"8461",url:"https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification",
+  topics:{
+   "Cell biology":{reference:"4.1 Cell biology",focus:"AQA groups cell structure, microscopy, cell division and transport in cells here. Be ready to connect cell structures to their functions and explain diffusion, osmosis and active transport using the concentration gradient."},
+   "Organisation":{reference:"4.2 Organisation",focus:"AQA covers digestive enzymes, the digestive system, the heart and circulation, and plant tissues and transport. Explain how structures are adapted to their functions and use practical data to support conclusions."},
+   "Infection and response":{reference:"4.3 Infection and response",focus:"AQA includes communicable disease, pathogens and transmission, human defences, vaccination, antibiotics and medicine development, alongside non-communicable disease. Distinguish prevention from treatment and bacterial from viral disease."},
+   "Bioenergetics":{reference:"4.4 Bioenergetics",focus:"AQA groups photosynthesis, limiting factors, respiration and metabolism. Explain a rate change using the factor that is limiting, and connect practical measurements to controls, repeats and evidence."},
+   "Homeostasis":{reference:"4.5 Homeostasis and response",focus:"AQA includes nervous and hormonal coordination, blood glucose and temperature regulation, kidney function, reproduction and plant hormones. Follow the stimulus-to-response pathway and explain negative feedback."},
+   "Inheritance":{reference:"4.6 Inheritance, variation and evolution",focus:"AQA includes reproduction, DNA and inheritance, variation, natural selection, evolution, selective breeding, genetic engineering and classification. Use the terms gene, allele, genotype and phenotype precisely."},
+   "Ecology":{reference:"4.7 Ecology",focus:"AQA covers adaptations, interdependence, ecosystems, material cycling, biodiversity, human effects and food production. Explain how samples represent a habitat and link a named practical method to the question being investigated."}
+  }
+ },
+ "Pearson Edexcel":{
+  code:"1BI0",url:"https://qualifications.pearson.com/content/dam/pdf/GCSE/Science/2016/Specification/gcse-biology-spec.pdf",
+  topics:{
+   "Cell biology":{reference:"Topics 1 and 2: Key concepts in biology; Cells and control",focus:"Pearson separates core cell concepts from the Cells and control topic. Revise cell structure, microscopy and magnification, movement of substances, division and control, then check the topic statements and core practical notes in the linked 1BI0 specification."},
+   "Organisation":{reference:"Topics 6 and 8: Plant structures; Exchange and transport in animals",focus:"Pearson places plant structure and transport separately from animal exchange and transport. Link xylem and phloem to their roles, and compare how lungs, blood and the circulatory system support exchange in animals."},
+   "Infection and response":{reference:"Topic 5: Health, disease and the development of medicines",focus:"Pearson's topic includes disease, pathogens, body defences, treatment and medicine development. Explain how evidence from testing supports a medicine's safety and effectiveness, and why antibiotics do not treat viral infections."},
+   "Bioenergetics":{reference:"Topics 1 and 6: Key concepts; Plant structures and their functions",focus:"Pearson places photosynthesis and plant functions within its own topic structure rather than using an AQA-style Bioenergetics unit. Revise photosynthesis, limiting factors and respiration, and check the relevant practical statements in 1BI0."},
+   "Homeostasis":{reference:"Topic 7: Animal coordination, control and homeostasis",focus:"Pearson groups the nervous system, hormones and homeostasis in Topic 7. Trace how receptors, coordination centres and effectors produce a response, and relate insulin, temperature control and other examples to negative feedback."},
+   "Inheritance":{reference:"Topics 3 and 4: Genetics; Natural selection and genetic modification",focus:"Pearson separates inheritance from natural selection and genetic modification. Practise genetic crosses and probability, then explain how variation, selection or genetic modification can change populations or organisms."},
+   "Ecology":{reference:"Topic 9: Ecosystems and material cycles",focus:"Pearson's topic includes ecosystems, energy transfer, material cycles and human effects. Use accurate food-chain arrows, explain carbon movement between stores, and support fieldwork conclusions with repeated, representative samples."}
+  }
+ },
+ "OCR":{
+  code:"J247",url:"https://www.ocr.org.uk/qualifications/gcse/gateway-science-suite-biology-a-j247-from-2016/",
+  topics:{
+   "Cell biology":{reference:"B1 Cell level systems",focus:"OCR Gateway B1 covers cell structures, what happens in cells, respiration and photosynthesis. OCR also assesses practical skills through B7, so revise microscopy, units, diagrams, variables and conclusions alongside the concepts."},
+   "Organisation":{reference:"B2 Scaling up and B3 Organism level systems",focus:"OCR divides this area between scaling up and organism-level systems. Link cell size to exchange needs, then revise transport, coordination and control, and the maintenance of internal environments."},
+   "Infection and response":{reference:"B6.3 Monitoring and maintaining health",focus:"OCR places health within Global challenges, with assumed knowledge from earlier cell and organism topics. Explain how pathogens affect health, how transmission can be reduced and how evidence supports prevention or treatment."},
+   "Bioenergetics":{reference:"B1.3 Respiration and B1.4 Photosynthesis",focus:"OCR puts respiration and photosynthesis within B1 Cell level systems. Compare the processes, their reactants and products, and the energy changes; practical skills are also assessed through B7."},
+   "Homeostasis":{reference:"B3.1-B3.3 Organism level systems",focus:"OCR B3 covers nervous coordination, endocrine coordination and maintaining internal environments. Trace the sequence from stimulus to effector response, and explain how negative feedback helps restore a suitable range."},
+   "Inheritance":{reference:"B5 Genes, inheritance and selection",focus:"OCR B5 includes inheritance, natural selection and evolution. Use genetic vocabulary and probabilities carefully, then describe selection as a change in allele frequency across generations rather than a change made because an individual needs it."},
+   "Ecology":{reference:"B4.1 Ecosystems; B6.1-B6.2 Global challenges",focus:"OCR separates ecosystems from environmental monitoring and feeding the human race. Connect populations and material cycles to human impacts, and practise sampling methods, data handling and evaluation under B7 practical skills."}
+  }
+ }
+};
+
 function getTopicContent(){
  const specific=courseContent[topicKey(currentSubject,currentTopic)];
- if(specific)return {...specific,scope:"board"};
  const core=coreCourseContent[[currentLevel,currentSubject,currentTopic].join("|")];
- if(core)return {...core,scope:"core"};
- if(notes[currentTopic]&&flashcards[currentTopic]&&quizBank[currentTopic])return {notes:notes[currentTopic],cards:flashcards[currentTopic],quiz:quizBank[currentTopic],scope:"shared"};
- return null;
+ const shared=notes[currentTopic]&&flashcards[currentTopic]&&quizBank[currentTopic]?{notes:notes[currentTopic],cards:flashcards[currentTopic],quiz:quizBank[currentTopic]}:null;
+ const pack=specific||core||shared;
+ if(!pack)return null;
+ const boardMap=currentLevel==="GCSE"&&currentSubject==="Biology"?gcseBiologyBoardMap[currentBoard]:null;
+ const topicMap=boardMap?.topics[currentTopic];
+ if(topicMap)return {...pack,scope:"board",specCode:boardMap.code,specUrl:boardMap.url,specReference:topicMap.reference,specFocus:topicMap.focus};
+ return {...pack,scope:specific?"board":core?"core":"shared"};
 }
 
 let currentLevel="",currentSubject="",currentTopic="",activeTool="",flashIndex=0,showAnswer=false,quizIndex=0,quizScore=0,quizAnswered=false,quizSelectedIndex=-1,quizRecorded=false,quizResultSaved=true;
@@ -571,7 +640,7 @@ function changeBoard(board){
  currentBoard=board;writeStoredValue("revisemateBoard",board);
  if($("homeBoard"))$("homeBoard").value=board;
  if($("boardSelect"))$("boardSelect").value=board;
- if($("boardHelp"))$("boardHelp").textContent=board+" selected · progress is saved separately for each level, board, subject and topic.";
+ if($("boardHelp"))$("boardHelp").textContent=board+" selected · GCSE Biology notes link to this board's specification. Other subjects may use shared foundations; progress is saved separately by board.";
  if(currentSubject&&currentTopic){renderTool()}
  updateProgress();
 }
@@ -732,6 +801,31 @@ const expandedNotes={
   ["Specialisation and cell division","A specialised cell has features suited to its job: a root hair cell has a large surface area for absorption, while a red blood cell has a biconcave shape and no nucleus to carry more haemoglobin. Mitosis makes two genetically identical cells for growth and repair."],
   ["Microscope calculations","Magnification = image size / actual size. Rearrange to find actual size = image size / magnification. Convert units before calculating: 1 mm = 1000 micrometres. For example, a 20 mm image of a 40 micrometre object has magnification 500x. Include the unit for a size answer."]
  ],
+ "GCSE|Biology|Infection and response":[
+  ["Compare prevention and treatment","Hygiene, clean water, isolation and vector control reduce transmission before infection spreads. Vaccines prepare immune memory; antibiotics treat some bacterial infections after infection. Explain which part of the disease pathway a measure affects rather than listing methods without a link."],
+  ["Develop resistance explanations","Use the steps: a population has variation, a resistant bacterium survives treatment, it reproduces and passes on resistance genes, and the resistant proportion rises. Individuals do not become resistant because they need to; selection acts on existing variation."],
+  ["Evaluate medical evidence","A treatment should be assessed for safety, effectiveness and suitable dose. Controlled comparisons can help separate a treatment effect from other factors, while larger samples and repeated studies improve confidence. State what the evidence shows and avoid claiming that one result proves a medicine works for everyone."]
+ ],
+ "GCSE|Biology|Bioenergetics":[
+  ["Limiting factors in photosynthesis","At low light intensity, increasing light can increase photosynthesis. The rate eventually levels off if carbon dioxide or temperature limits the reactions. Describe the pattern in data, identify the point where it levels off, and name a plausible factor that becomes limiting."],
+  ["Respiration and exercise","Respiration occurs continually in living cells. During exercise, muscles need more energy, so heart rate and breathing rate rise to deliver oxygen and remove carbon dioxide. If oxygen supply cannot meet demand, anaerobic respiration increases and lactic acid accumulates; recovery needs additional oxygen."],
+  ["Investigating photosynthesis","Change one factor, such as light intensity, while controlling temperature, carbon dioxide availability and plant size. Allow the plant to acclimatise, repeat readings and calculate a mean. Counting bubbles is a rough proxy because bubble size can vary; collecting gas volume over a set time can be more quantitative."]
+ ],
+ "GCSE|Biology|Homeostasis":[
+  ["Trace a control response","For any homeostasis question, identify the stimulus, receptor, coordination centre, effector and response. Explain how the response reverses the original change. For example, when body temperature rises, sweating and increased blood flow near the skin help increase heat loss."],
+  ["Diabetes and blood glucose","Type 1 diabetes involves little or no insulin production, so blood glucose may rise unless managed. Type 2 diabetes involves body cells responding less effectively to insulin and is associated with several risk factors. Do not describe either type as simply eating too much sugar; follow the specification detail for your course."],
+  ["Nervous and hormonal responses","Nervous responses use electrical impulses in neurones and can be fast and targeted. Hormones travel in the blood and may produce slower, longer-lasting responses. Link the route of the signal to the timing and effect asked about; a reflex action protects the body without waiting for conscious decision-making."]
+ ],
+ "GCSE|Biology|Inheritance":[
+  ["A simple inheritance example","If A is dominant and a is recessive, a heterozygous parent has genotype Aa. Crossing Aa with Aa gives possible genotypes AA, Aa, Aa and aa, so the probability of the recessive phenotype is one in four if the stated dominance model applies. Each birth is a separate chance."],
+  ["Inherited and environmental variation","Some variation comes from inherited alleles, some from the environment, and some from both. A measured difference does not automatically show which cause matters most. Use the information in the question to distinguish genetic, environmental and combined influences."],
+  ["Selective breeding and genetic modification","Selective breeding chooses parents with desired characteristics over generations; it can reduce genetic variation and increase inherited health problems. Genetic modification changes genetic material using a specific technique. When evaluating either method, weigh intended benefits, risks, ethics and the evidence supplied."]
+ ],
+ "GCSE|Biology|Ecology":[
+  ["Carbon-cycle links","Photosynthesis transfers carbon dioxide into plant biomass. Feeding transfers carbon through food chains; respiration and decomposition release carbon dioxide. Combustion transfers carbon from fuels or biomass to the atmosphere. In explanations, name the store and the process moving carbon between stores."],
+  ["Biomass and energy transfer","Biomass is material in living organisms and can be measured as dry mass to reduce the effect of water. Only part is transferred to the next trophic level because some material is not eaten, is indigestible, or is used in respiration. This helps explain why food chains usually contain few trophic levels."],
+  ["Estimate abundance from a sample","For quadrats, calculate mean count per quadrat, then scale up by the number of quadrats that fit in the habitat using consistent area units. Random placement reduces bias. Transects help show how abundance changes with distance or an environmental gradient."]
+ ],
  "GCSE|Biology|Organisation":[
   ["Digestion and absorption","Digestion breaks large, insoluble food molecules into smaller soluble molecules that can be absorbed. Enzymes work on specific substrates: amylase digests starch, proteases digest proteins and lipases digest lipids. The small intestine is adapted for absorption by its folds and villi, which provide a large surface area."],
   ["The heart and blood vessels","The right side of the heart pumps blood to the lungs; the left side pumps oxygenated blood around the body. Arteries carry blood away from the heart, veins carry it towards the heart, and capillaries have thin walls that allow exchange. Arteries have thicker walls because blood pressure is higher."],
@@ -850,7 +944,8 @@ function getNotes(){
  if(!specific?.notes)return null;
 
  const extra=expandedNotes[[currentLevel,currentSubject,currentTopic].join("|")]||[];
- return [...specific.notes,...extra];
+ const boardNote=specific.specReference?[[`${currentBoard} specification map · ${specific.specReference}`,specific.specFocus]]:[];
+ return [...specific.notes,...extra,...boardNote];
 
 }
 
@@ -882,7 +977,7 @@ function renderTool(){
   }
 
   const pack=getTopicContent();
-  const scopeNote=pack.scope==="board"?"This pack is written for the selected course and board.":"Core revision content · check your selected board's specification for exact coverage and required detail.";
+  const scopeNote=pack.specUrl?`Board route: ${currentBoard} GCSE Biology (${pack.specCode}), mapped to ${pack.specReference}. <a class="spec-link" href="${pack.specUrl}" target="_blank" rel="noopener noreferrer">Open the official specification</a> to check the required detail and practicals.`:pack.scope==="board"?"This pack is written for the selected course and board.":"Core revision content · check your selected board's specification for exact coverage and required detail.";
 
   let html=`<div class="tag">${currentLevel.toUpperCase()} · ${currentBoard.toUpperCase()} · ${currentSubject.toUpperCase()}</div><h2>${currentTopic}</h2><p class="muted">${scopeNote} Progress is saved separately by qualification, board, subject and topic.</p>
 
